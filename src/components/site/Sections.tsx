@@ -211,16 +211,16 @@ export function Contact() {
           ))}
           <div>
             <label htmlFor="tipo" className="mb-1.5 block text-sm font-medium">Tipo de site</label>
-            <select id="tipo" name="tipo" defaultValue="" className={field} aria-invalid={!!errors.tipo}>
+            <select id="tipo" name="tipo" defaultValue="" className={field} aria-invalid={!!errors["tipo"]}>
               <option value="" disabled>Selecione</option>
               {tipos.map((t) => <option key={t}>{t}</option>)}
             </select>
-            {errors.tipo && <p className="mt-1 text-xs text-destructive">{errors.tipo}</p>}
+            {errors["tipo"] && <p className="mt-1 text-xs text-destructive">{errors["tipo"]}</p>}
           </div>
           <div>
             <label htmlFor="descricao" className="mb-1.5 block text-sm font-medium">Descrição do projeto</label>
-            <textarea id="descricao" name="descricao" rows={4} maxLength={1000} placeholder="Conte o que você precisa" className={field} aria-invalid={!!errors.descricao} />
-            {errors.descricao && <p className="mt-1 text-xs text-destructive">{errors.descricao}</p>}
+            <textarea id="descricao" name="descricao" rows={4} maxLength={1000} placeholder="Conte o que você precisa" className={field} aria-invalid={!!errors["descricao"]} />
+            {errors["descricao"] && <p className="mt-1 text-xs text-destructive">{errors["descricao"]}</p>}
           </div>
           <button type="submit" className="btn-primary w-full">Enviar solicitação</button>
           <div aria-live="polite">
