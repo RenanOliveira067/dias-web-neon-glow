@@ -1,0 +1,238 @@
+import { Link } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { z } from "zod";
+import {
+  Building2, Megaphone, Store, ShoppingBag, RefreshCw, Wrench, Smartphone,
+  MessageSquare, Sparkles, Cpu, ArrowRight, ExternalLink, MessageCircle, CheckCircle2, AlertCircle,
+} from "lucide-react";
+import { SectionHeading } from "./Layout";
+import { projects } from "@/config/projects";
+import { site, whatsappLink } from "@/config/site";
+
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="grid-bg" aria-hidden="true" />
+      <div className="container-site relative py-24 md:py-36 text-center">
+        <p className="fade-up mx-auto inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs text-primary">
+          <Sparkles className="h-3.5 w-3.5" /> Sites modernos com auxílio de IA
+        </p>
+        <h1 className="fade-up mx-auto mt-6 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-7xl">
+          Seu negócio merece um <span className="text-gradient">site profissional.</span>
+        </h1>
+        <p className="fade-up mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
+          Criamos sites modernos, responsivos e pensados para apresentar seu negócio na internet e facilitar o contato com seus clientes.
+        </p>
+        <div className="fade-up mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link to="/contato" className="btn-primary">Solicitar orçamento <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/projetos" className="btn-outline">Ver projetos</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const services = [
+  { icon: Building2, title: "Sites institucionais", text: "Presença profissional para empresas apresentarem quem são e o que fazem." },
+  { icon: Megaphone, title: "Landing pages", text: "Páginas focadas na divulgação de um serviço ou produto específico." },
+  { icon: Store, title: "Barbearias, restaurantes e lojas", text: "Sites pensados para o dia a dia de negócios locais." },
+  { icon: ShoppingBag, title: "Catálogos digitais", text: "Seus produtos organizados, com contato direto pelo WhatsApp." },
+  { icon: RefreshCw, title: "Reformulação de sites", text: "Modernizamos o visual e a estrutura do seu site atual." },
+  { icon: Wrench, title: "Manutenção e atualizações", text: "Ajustes de conteúdo, correções e melhorias contínuas." },
+];
+
+export function Services() {
+  return (
+    <section className="py-24">
+      <div className="container-site">
+        <SectionHeading eyebrow="Serviços" title="Soluções para cada tipo de negócio" text="Todos os serviços com orçamento sob consulta, de acordo com as necessidades do seu projeto." />
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="card-tech flex flex-col">
+              <span className="grid h-11 w-11 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+              <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{text}</p>
+              <p className="mt-4 text-xs font-medium text-primary">Orçamento sob consulta</p>
+              <Link to="/contato" className="btn-ghost mt-4">Solicitar orçamento</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Projects() {
+  return (
+    <section className="py-24">
+      <div className="container-site">
+        <SectionHeading eyebrow="Projetos" title="Projetos demonstrativos" text="Exemplos criados para mostrar estilos e recursos possíveis. Não são trabalhos de clientes reais." />
+        <ul className="grid gap-6 md:grid-cols-3">
+          {projects.map((p) => (
+            <li key={p.name} className="card-tech group overflow-hidden p-0">
+              <div className="relative overflow-hidden">
+                <img src={p.image} alt={`Prévia do site demonstrativo ${p.name}`} width={1200} height={800} loading="lazy" className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span className="absolute left-3 top-3 rounded-full border border-primary/40 bg-background/80 px-3 py-1 text-xs text-primary backdrop-blur">Projeto demonstrativo</span>
+              </div>
+              <div className="p-6">
+                <h3 className="font-display text-lg font-semibold">{p.name}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
+                {p.demoUrl ? (
+                  <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">Visualizar projeto <ExternalLink className="h-4 w-4" /></a>
+                ) : (
+                  <span className="btn-ghost mt-5 cursor-not-allowed opacity-60" aria-disabled="true">Demonstração em breve</span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const features = [
+  { icon: Smartphone, title: "Design adaptado", text: "Layouts pensados para celulares, tablets e computadores." },
+  { icon: MessageSquare, title: "Comunicação clara", text: "Você acompanha cada etapa durante o desenvolvimento." },
+  { icon: Sparkles, title: "Soluções personalizadas", text: "Cada site é planejado de acordo com o seu negócio." },
+  { icon: Cpu, title: "Ferramentas modernas e IA", text: "Inteligência artificial como apoio para agilizar o desenvolvimento." },
+];
+
+export function Features() {
+  return (
+    <section className="border-y border-border bg-card/30 py-24">
+      <div className="container-site">
+        <SectionHeading eyebrow="Diferenciais" title="Por que a Dias Web Studio" />
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="text-center">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-primary/30 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+              <h3 className="mt-4 font-display font-semibold">{title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const steps = [
+  "Conversamos sobre as necessidades do negócio.",
+  "Definimos o escopo e enviamos o orçamento.",
+  "Desenvolvemos e apresentamos o site para aprovação.",
+  "Após os ajustes combinados, publicamos o projeto conforme o contrato.",
+];
+
+export function Steps() {
+  return (
+    <section className="py-24">
+      <div className="container-site">
+        <SectionHeading eyebrow="Como funciona" title="Do primeiro contato à publicação" />
+        <ol className="grid gap-5 md:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s} className="card-tech">
+              <span className="font-display text-4xl font-bold text-gradient">0{i + 1}</span>
+              <p className="mt-4 text-sm text-foreground/90">{s}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const schema = z.object({
+  nome: z.string().trim().min(2, "Informe seu nome.").max(100),
+  empresa: z.string().trim().max(100).optional(),
+  tipo: z.string().min(1, "Escolha o tipo de site."),
+  descricao: z.string().trim().min(10, "Descreva o projeto com pelo menos 10 caracteres.").max(1000),
+});
+
+const tipos = ["Site institucional", "Landing page", "Site para barbearia, restaurante ou loja", "Catálogo digital", "Reformulação de site", "Manutenção", "Outro"];
+
+export function Contact() {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "sent" | "unconfigured">("idle");
+  const wa = whatsappLink();
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const r = schema.safeParse(data);
+    if (!r.success) {
+      setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])));
+      return;
+    }
+    setErrors({});
+    const msg = `Olá! Vim pelo site da Dias Web Studio.\n\nNome: ${r.data.nome}\nEmpresa: ${r.data.empresa || "-"}\nTipo de site: ${r.data.tipo}\n\nProjeto: ${r.data.descricao}`;
+    const link = whatsappLink(msg);
+    if (link) {
+      window.open(link, "_blank", "noopener,noreferrer");
+      setStatus("sent");
+      e.currentTarget.reset();
+    } else if (site.email) {
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Orçamento de site")}&body=${encodeURIComponent(msg)}`;
+      setStatus("sent");
+    } else {
+      setStatus("unconfigured");
+    }
+  }
+
+  const field = "w-full rounded-lg border border-input bg-background/60 px-4 py-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40";
+
+  return (
+    <section className="relative overflow-hidden py-24">
+      <div className="hero-glow opacity-60" aria-hidden="true" />
+      <div className="container-site relative grid gap-12 lg:grid-cols-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contato</p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Vamos tirar seu projeto do papel?</h2>
+          <p className="mt-5 max-w-lg text-muted-foreground">Conte um pouco sobre seu negócio e o site que você deseja criar. Vamos conversar sobre a melhor solução para você.</p>
+          {wa ? (
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8"><MessageCircle className="h-4 w-4" /> Solicitar orçamento pelo WhatsApp</a>
+          ) : (
+            <p className="mt-8 rounded-lg border border-border bg-card/60 p-4 text-sm text-muted-foreground">O WhatsApp de atendimento ainda não foi configurado. Em breve você poderá falar conosco por lá.</p>
+          )}
+          {site.email && <p className="mt-6 text-sm text-muted-foreground">Ou escreva para <a className="text-primary underline-offset-4 hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>}
+        </div>
+
+        <form onSubmit={onSubmit} noValidate className="card-tech space-y-4" aria-label="Formulário de orçamento">
+          {[
+            { id: "nome", label: "Nome", ph: "Seu nome" },
+            { id: "empresa", label: "Nome da empresa", ph: "Opcional" },
+          ].map((f) => (
+            <div key={f.id}>
+              <label htmlFor={f.id} className="mb-1.5 block text-sm font-medium">{f.label}</label>
+              <input id={f.id} name={f.id} placeholder={f.ph} maxLength={100} className={field} aria-invalid={!!errors[f.id]} aria-describedby={errors[f.id] ? `${f.id}-err` : undefined} />
+              {errors[f.id] && <p id={`${f.id}-err`} className="mt-1 text-xs text-destructive">{errors[f.id]}</p>}
+            </div>
+          ))}
+          <div>
+            <label htmlFor="tipo" className="mb-1.5 block text-sm font-medium">Tipo de site</label>
+            <select id="tipo" name="tipo" defaultValue="" className={field} aria-invalid={!!errors.tipo}>
+              <option value="" disabled>Selecione</option>
+              {tipos.map((t) => <option key={t}>{t}</option>)}
+            </select>
+            {errors.tipo && <p className="mt-1 text-xs text-destructive">{errors.tipo}</p>}
+          </div>
+          <div>
+            <label htmlFor="descricao" className="mb-1.5 block text-sm font-medium">Descrição do projeto</label>
+            <textarea id="descricao" name="descricao" rows={4} maxLength={1000} placeholder="Conte o que você precisa" className={field} aria-invalid={!!errors.descricao} />
+            {errors.descricao && <p className="mt-1 text-xs text-destructive">{errors.descricao}</p>}
+          </div>
+          <button type="submit" className="btn-primary w-full">Enviar solicitação</button>
+          <div aria-live="polite">
+            {status === "sent" && (
+              <p className="flex gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /> Sua mensagem foi preparada. Conclua o envio na janela que abriu{wa ? " do WhatsApp" : " do seu e-mail"}.</p>
+            )}
+            {status === "unconfigured" && (
+              <p className="flex gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm"><AlertCircle className="h-5 w-5 shrink-0 text-destructive" /> O envio ainda não está disponível: nenhum canal de contato foi configurado. Sua mensagem não foi enviada.</p>
+            )}
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
