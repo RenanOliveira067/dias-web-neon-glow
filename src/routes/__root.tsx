@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dias Web Studio" },
+      { title: "RENAN DIAS" },
       { name: "description", content: "Criação de sites modernos com auxílio de inteligência artificial." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

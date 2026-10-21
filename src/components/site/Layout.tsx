@@ -14,8 +14,8 @@ const nav = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-      <span className="grid h-8 w-8 place-items-center rounded-md border border-primary/40 bg-primary/10 text-primary">D</span>
-      <span>Dias<span className="text-primary">Web</span>Studio</span>
+      <span className="grid h-8 w-8 place-items-center rounded-md border border-primary/40 bg-primary/10 text-primary">R</span>
+      <span>RENAN <span className="text-primary">DIAS</span></span>
     </Link>
   );
 }

@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
   Building2, Megaphone, Store, ShoppingBag, RefreshCw, Wrench, Smartphone,
-  MessageSquare, Sparkles, Cpu, ArrowRight, ExternalLink, MessageCircle, CheckCircle2, AlertCircle,
+  MessageSquare, Sparkles, Cpu, ExternalLink, MessageCircle, CheckCircle2, AlertCircle,
 } from "lucide-react";
 import { SectionHeading } from "./Layout";
 import { projects } from "@/config/projects";
@@ -11,24 +11,15 @@ import { site, whatsappLink } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="home-intro relative overflow-hidden">
       <div className="hero-glow" aria-hidden="true" />
       <div className="grid-bg" aria-hidden="true" />
-      <div className="container-site relative py-24 md:py-36 text-center">
-        <p className="fade-up mx-auto inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs text-primary">
-          <Sparkles className="h-3.5 w-3.5" /> Sites modernos com auxílio de IA
-        </p>
-        <h1 className="fade-up mx-auto mt-6 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-7xl">
+        <h1 className="home-intro-title fade-up relative font-display text-4xl font-bold leading-tight sm:text-5xl md:text-7xl">
           Seu negócio merece um <span className="text-gradient">site profissional.</span>
         </h1>
-        <p className="fade-up mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
+        <p className="home-intro-description fade-up relative text-left text-base text-muted-foreground md:text-lg">
           Criamos sites modernos, responsivos e pensados para apresentar seu negócio na internet e facilitar o contato com seus clientes.
         </p>
-        <div className="fade-up mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link to="/contato" className="btn-primary">Solicitar orçamento <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/projetos" className="btn-outline">Ver projetos</Link>
-        </div>
-      </div>
     </section>
   );
 }
@@ -103,7 +94,7 @@ export function Features() {
   return (
     <section className="border-y border-border bg-card/30 py-24">
       <div className="container-site">
-        <SectionHeading eyebrow="Diferenciais" title="Por que a Dias Web Studio" />
+        <SectionHeading eyebrow="Diferenciais" title="Por que RENAN DIAS" />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map(({ icon: Icon, title, text }) => (
             <li key={title} className="text-center">
@@ -166,7 +157,7 @@ export function Contact() {
       return;
     }
     setErrors({});
-    const msg = `Olá! Vim pelo site da Dias Web Studio.\n\nNome: ${r.data.nome}\nEmpresa: ${r.data.empresa || "-"}\nTipo de site: ${r.data.tipo}\n\nProjeto: ${r.data.descricao}`;
+    const msg = `Olá! Vim pelo site de RENAN DIAS.\n\nNome: ${r.data.nome}\nEmpresa: ${r.data.empresa || "-"}\nTipo de site: ${r.data.tipo}\n\nProjeto: ${r.data.descricao}`;
     const link = whatsappLink(msg);
     if (link) {
       window.open(link, "_blank", "noopener,noreferrer");

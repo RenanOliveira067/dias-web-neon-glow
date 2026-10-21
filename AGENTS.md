@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the Home opening composition scoped to `.home-intro` styles with normal-flow title and description; this reserves central space without changing shared section layouts or risking overlap.

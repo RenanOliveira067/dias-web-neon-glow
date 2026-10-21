@@ -5,9 +5,11 @@ import { Hero, Services, Projects, Features, Steps, Contact } from "@/components
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dias Web Studio — Criação de sites profissionais" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "RENAN DIAS — Criação de sites profissionais" },
       { name: "description", content: "Sites modernos e responsivos para empresas, criados com auxílio de inteligência artificial. Solicite seu orçamento." },
-      { property: "og:title", content: "Dias Web Studio — Criação de sites profissionais" },
+      { property: "og:title", content: "RENAN DIAS — Criação de sites profissionais" },
       { property: "og:description", content: "Sites modernos e responsivos para apresentar seu negócio na internet." },
     ],
   }),
