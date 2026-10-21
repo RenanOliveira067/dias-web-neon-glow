@@ -128,7 +128,7 @@
   width: auto;
   height: auto;
   max-width: min(46%, 460px);
-  max-height: min(100%, 58svh);
+  max-height: 58svh;
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
