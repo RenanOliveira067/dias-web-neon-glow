@@ -5,9 +5,11 @@ import { Services, Features } from "@/components/site/Sections";
 export const Route = createFileRoute("/servicos")({
   head: () => ({
     meta: [
-      { title: "Serviços — Dias Web Studio" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Serviços — RENAN DIAS" },
       { name: "description", content: "Sites institucionais, landing pages, catálogos digitais, reformulação e manutenção. Orçamento sob consulta." },
-      { property: "og:title", content: "Serviços — Dias Web Studio" },
+      { property: "og:title", content: "Serviços — RENAN DIAS" },
       { property: "og:description", content: "Sites institucionais, landing pages, catálogos digitais, reformulação e manutenção. Orçamento sob consulta." },
     ],
   }),

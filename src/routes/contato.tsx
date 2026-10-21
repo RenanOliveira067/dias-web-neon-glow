@@ -5,9 +5,11 @@ import { Contact } from "@/components/site/Sections";
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato — Dias Web Studio" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Contato — RENAN DIAS" },
       { name: "description", content: "Solicite um orçamento para o seu site pelo WhatsApp ou formulário." },
-      { property: "og:title", content: "Contato — Dias Web Studio" },
+      { property: "og:title", content: "Contato — RENAN DIAS" },
       { property: "og:description", content: "Solicite um orçamento para o seu site pelo WhatsApp ou formulário." },
     ],
   }),

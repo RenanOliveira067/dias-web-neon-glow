@@ -4,9 +4,11 @@ import { LegalPage } from "@/components/site/LegalPage";
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Política de Privacidade — Dias Web Studio" },
-      { name: "description", content: "Como a Dias Web Studio trata as informações enviadas pelo site." },
-      { property: "og:title", content: "Política de Privacidade — Dias Web Studio" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Política de Privacidade — RENAN DIAS" },
+      { name: "description", content: "Como a RENAN DIAS trata as informações enviadas pelo site." },
+      { property: "og:title", content: "Política de Privacidade — RENAN DIAS" },
       { property: "og:description", content: "Como tratamos as informações enviadas pelo site." },
     ],
   }),
