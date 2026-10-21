@@ -2,3 +2,4 @@
 - [x] Update the brand throughout the site.
 - [x] Reposition Home title and description, removing the initial badge and buttons while keeping the center empty.
 - [x] Verify desktop/mobile presentation, existing navigation and contact behavior; do not publish.
+- [x] Add the uploaded 3D character to the Home center with mouse parallax, touch float and reduced-motion support.
