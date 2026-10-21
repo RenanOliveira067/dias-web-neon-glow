@@ -156,8 +156,9 @@
   .home-intro {
     min-height: max(520px, calc(100svh - 104px));
     padding-block: 40px 32px;
-    gap: 140px;
+    gap: 10px;
   }
+  .home-intro-character img { max-width: min(78%, 320px); }
   .home-intro-title { width: calc(100% - 40px); }
   .home-intro-description {
     width: min(330px, calc(100% - 40px));
