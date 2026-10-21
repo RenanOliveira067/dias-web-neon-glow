@@ -108,5 +108,37 @@
 }
 @utility fade-up { animation: fadeUp .7s ease-out both; }
 
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(560px, calc(100svh - 104px));
+  gap: 160px;
+  padding-block: 50px 36px;
+}
+.home-intro-title {
+  width: 90%;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: 0;
+}
+.home-intro-description {
+  width: min(320px, calc(100% - 76px));
+  margin-left: 38px;
+}
+@media (max-width: 767px) {
+  .home-intro {
+    min-height: max(520px, calc(100svh - 104px));
+    padding-block: 40px 32px;
+    gap: 140px;
+  }
+  .home-intro-title { width: calc(100% - 40px); }
+  .home-intro-description {
+    width: min(330px, calc(100% - 40px));
+    margin-left: 20px;
+  }
+}
+
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
