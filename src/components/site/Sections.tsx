@@ -6,6 +6,7 @@ import {
   MessageSquare, Sparkles, Cpu, ExternalLink, MessageCircle, CheckCircle2, AlertCircle,
 } from "lucide-react";
 import { SectionHeading } from "./Layout";
+import { HeroCharacter } from "./HeroCharacter";
 import { projects } from "@/config/projects";
 import { site, whatsappLink } from "@/config/site";
 
@@ -17,6 +18,7 @@ export function Hero() {
         <h1 className="home-intro-title fade-up relative font-display text-4xl font-bold leading-tight sm:text-5xl md:text-7xl">
           Seu negócio merece um <span className="text-gradient">site profissional.</span>
         </h1>
+        <HeroCharacter />
         <p className="home-intro-description fade-up relative text-left text-base text-muted-foreground md:text-lg">
           Criamos sites modernos, responsivos e pensados para apresentar seu negócio na internet e facilitar o contato com seus clientes.
         </p>
