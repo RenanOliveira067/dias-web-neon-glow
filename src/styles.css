@@ -109,26 +109,26 @@
 @utility fade-up { animation: fadeUp .7s ease-out both; }
 
 .home-intro {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: max(560px, calc(100svh - 104px));
-  gap: 12px;
-  padding-block: 50px 36px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: max(560px, calc(100svh - 104px));
+  gap: 16px;
+  padding-block: 40px 32px;
+  box-sizing: border-box;
 }
 .home-intro-character {
-  flex: 1 1 auto;
   min-height: 0;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 900px;
 }
 .home-intro-character img {
+  height: 100%;
   width: auto;
-  height: auto;
   max-width: min(46%, 460px);
-  max-height: 58svh;
+  max-height: 100%;
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
@@ -149,21 +149,34 @@
   letter-spacing: 0;
 }
 .home-intro-description {
-  width: min(320px, calc(100% - 76px));
-  margin-left: 38px;
+  width: min(320px, calc(100% - 64px));
+  margin-left: 32px;
 }
 @media (max-width: 767px) {
   .home-intro {
-    min-height: max(520px, calc(100svh - 104px));
-    padding-block: 40px 32px;
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding-block: 32px 40px;
+    gap: 20px;
   }
-  .home-intro-character img { max-width: min(78%, 320px); }
+  .home-intro-character { height: auto; }
+  .home-intro-character img { height: auto; max-width: min(72%, 300px); max-height: 46svh; }
   .home-intro-title { width: calc(100% - 40px); }
   .home-intro-description {
-    width: min(330px, calc(100% - 40px));
-    margin-left: 20px;
+    width: auto;
+    max-width: 360px;
+    margin-inline: 20px;
   }
+}
+@media (max-width: 639px) {
+  .container-site { padding-inline: 18px; box-sizing: border-box; }
+  .container-site > ul, .container-site > ol { gap: 20px; }
+  .container-site > ul > li, .container-site > ol > li { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .card-tech { padding: 22px; }
+  .card-tech.p-0 { padding: 0; }
+  .card-tech h3 { overflow-wrap: anywhere; }
 }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
