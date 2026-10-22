@@ -124,7 +124,7 @@
   perspective: 900px;
 }
 .home-intro-character img {
-  width: clamp(300px, 26vw, 400px);
+  width: clamp(300px, 24vw, 380px);
   height: auto;
   max-width: none;
   max-height: none;
