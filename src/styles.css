@@ -112,8 +112,8 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: max(560px, calc(100svh - 64px));
-  gap: 16px;
-  padding-block: 40px 32px;
+  gap: 8px;
+  padding-block: 28px 32px;
   box-sizing: border-box;
 }
 .home-intro-character {
