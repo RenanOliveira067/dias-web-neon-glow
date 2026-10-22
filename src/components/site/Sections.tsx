@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
@@ -27,12 +26,36 @@ export function Hero() {
 }
 
 const services = [
-  { icon: Building2, title: "Sites institucionais", text: "Presença profissional para empresas apresentarem quem são e o que fazem." },
-  { icon: Megaphone, title: "Landing pages", text: "Páginas focadas na divulgação de um serviço ou produto específico." },
-  { icon: Store, title: "Barbearias, restaurantes e lojas", text: "Sites pensados para o dia a dia de negócios locais." },
-  { icon: ShoppingBag, title: "Catálogos digitais", text: "Seus produtos organizados, com contato direto pelo WhatsApp." },
-  { icon: RefreshCw, title: "Reformulação de sites", text: "Modernizamos o visual e a estrutura do seu site atual." },
-  { icon: Wrench, title: "Manutenção e atualizações", text: "Ajustes de conteúdo, correções e melhorias contínuas." },
+  {
+    icon: Building2,
+    title: "Sites institucionais",
+    text: "Uma solução para empresas que desejam fortalecer sua presença digital. O site apresenta a história da empresa, seus serviços, diferenciais, informações de contato e localização, transmitindo credibilidade e facilitando que novos clientes conheçam o negócio.",
+  },
+  {
+    icon: Megaphone,
+    title: "Landing pages",
+    text: "Páginas desenvolvidas com foco em uma oferta específica: divulgar um serviço, produto, campanha ou lançamento. As informações são organizadas de forma estratégica, destacam os benefícios da oferta e utilizam chamadas para ação que orientam o visitante para o próximo passo.",
+  },
+  {
+    icon: Store,
+    title: "Sites para barbearias, restaurantes e lojas",
+    text: "Soluções personalizadas para negócios locais: para barbearias, serviços, horários e formas de agendamento; para restaurantes, cardápio, pratos e informações de atendimento; para lojas, categorias de produtos e formas de contato ou compra. A estrutura é adaptada à necessidade de cada negócio.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Catálogos digitais",
+    text: "Organize seus produtos em uma apresentação visual, com imagens, nomes, descrições e informações relevantes. O cliente consulta as opções com facilidade e entra em contato pelo WhatsApp para tirar dúvidas ou solicitar produtos.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Reformulação de sites",
+    text: "Modernização de sites existentes: melhorias no visual, organização das informações, experiência de navegação, adaptação para celulares e atualização do conteúdo — sempre respeitando os objetivos e a identidade da empresa.",
+  },
+  {
+    icon: Wrench,
+    title: "Manutenção e atualizações",
+    text: "Atualização de textos e imagens, ajustes visuais, correções de problemas e melhorias contínuas, conforme as necessidades do seu negócio e o escopo contratado.",
+  },
 ];
 
 export function Services() {
@@ -45,9 +68,7 @@ export function Services() {
             <li key={title} className="card-tech flex flex-col">
               <span className="grid h-11 w-11 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
               <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted-foreground">{text}</p>
-              <p className="mt-4 text-xs font-medium text-primary">Orçamento sob consulta</p>
-              <Link to="/contato" className="btn-ghost mt-4">Solicitar orçamento</Link>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
             </li>
           ))}
         </ul>
