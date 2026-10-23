@@ -54,6 +54,7 @@
   --border: oklch(0.3 0.04 262 / 70%);
   --input: oklch(0.32 0.04 262);
   --ring: oklch(0.72 0.17 240);
+  --depth-blue: oklch(0.45 0.15 250);
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --shadow-glow: 0 0 40px -10px color-mix(in oklab, var(--primary) 60%, transparent);
 }
