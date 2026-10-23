@@ -109,12 +109,19 @@
 @utility fade-up { animation: fadeUp .7s ease-out both; }
 
 .home-intro {
+  isolation: isolate;
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: max(560px, calc(100svh - 64px));
   gap: 8px;
   padding-block: 28px 32px;
   box-sizing: border-box;
+}
+.home-intro-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 .home-intro-character {
   min-height: 0;
