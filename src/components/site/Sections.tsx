@@ -24,7 +24,9 @@ export function Hero() {
             fontSize="clamp(1.75rem, 6.4vw, 4.5rem)"
             fontWeight={800}
             faceColor="var(--foreground)"
-            depthColor="var(--primary)"
+            depthColor="var(--depth-blue)"
+            layers={44}
+            depth={3}
           />
           <DepthText
             text="site profissional."
@@ -32,8 +34,9 @@ export function Hero() {
             fontSize="clamp(1.75rem, 6.4vw, 4.5rem)"
             fontWeight={800}
             faceColor="var(--primary-glow)"
-            depthColor="var(--primary)"
-            gradientDepth
+            depthColor="var(--depth-blue)"
+            layers={44}
+            depth={3}
             style={{ marginTop: "0.14em" }}
           />
         </h1>
