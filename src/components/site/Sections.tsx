@@ -32,6 +32,7 @@ export function Hero() {
             faceColor="var(--primary-glow)"
             depthColor="var(--primary)"
             gradientDepth
+            style={{ marginTop: "0.14em" }}
           />
         </h1>
         <HeroCharacter />
