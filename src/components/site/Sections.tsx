@@ -7,14 +7,16 @@ import {
 import { SectionHeading } from "./Layout";
 import { HeroCharacter } from "./HeroCharacter";
 import DepthText from "@/components/DepthText";
+import GradientASCII from "@/components/GradientASCII";
 import { projects } from "@/config/projects";
 import { site, whatsappLink } from "@/config/site";
 
 export function Hero() {
   return (
     <section className="home-intro relative overflow-hidden">
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="grid-bg" aria-hidden="true" />
+      <div className="home-intro-background" aria-hidden="true">
+        <GradientASCII />
+      </div>
         <h1 className="home-intro-title fade-up relative">
           <DepthText
             text="Seu negócio merece um"
