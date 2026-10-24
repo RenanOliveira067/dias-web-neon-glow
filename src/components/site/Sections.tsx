@@ -25,6 +25,7 @@ export function Hero() {
             fontWeight={800}
             faceColor="var(--foreground)"
             depthColor="var(--depth-blue)"
+            faceBleed={0.12}
             layers={44}
             depth={3}
           />
@@ -35,6 +36,7 @@ export function Hero() {
             fontWeight={800}
             faceColor="var(--primary-glow)"
             depthColor="var(--depth-blue)"
+            faceBleed={0.12}
             layers={44}
             depth={3}
             style={{ marginTop: "0.14em" }}
