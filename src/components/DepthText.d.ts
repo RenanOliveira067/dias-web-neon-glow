@@ -20,6 +20,7 @@ declare function DepthText(props: {
   shadow?: boolean;
   outline?: boolean;
   intro?: boolean;
+  faceBleed?: number;
   className?: string;
   style?: CSSProperties;
 }): React.ReactElement;
