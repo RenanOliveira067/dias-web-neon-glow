@@ -4,3 +4,4 @@
 - [x] Verify desktop/mobile presentation, existing navigation and contact behavior; do not publish.
 - [x] Add the uploaded 3D character to the Home center with mouse parallax, touch float and reduced-motion support.
 - [x] Apply the original GradientASCII background to Home and verify rendering, interaction and mobile layout without publishing.
+- [x] Give the Home title 3D layered depth in dark blue fading toward black, verified on desktop and phone without publishing.
