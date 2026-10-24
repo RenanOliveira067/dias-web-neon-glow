@@ -12,10 +12,10 @@ const FLOAT_EASE = 0.7;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-const getLayerColor = (faceColor, depthColor, index, total) => {
+const getLayerColor = (faceColor, depthColor, index, total, faceBleed = 1) => {
   const progress = total <= 1 ? 1 : index / total;
   const eased = progress * progress;
-  const faceMix = Math.round((1 - eased) * 72 + 4);
+  const faceMix = Math.round((1 - eased) * 72 * faceBleed + 4);
   return `color-mix(in srgb, color-mix(in srgb, ${faceColor} ${faceMix}%, ${depthColor}) 92%, black)`;
 };
 
