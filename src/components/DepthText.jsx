@@ -57,6 +57,7 @@ const DepthText = ({
   shadow = true,
   outline = false,
   intro = true,
+  faceBleed = 1,
   className = '',
   style = {}
 }) => {
@@ -74,6 +75,7 @@ const DepthText = ({
   const safePerspective = clamp(Number(perspective) || 900, 300, 2000);
   const safeOrbitSpeed = clamp(Number(orbitSpeed) || 0, 0, 2);
   const safePush = clamp(Number(hoverPush) || 0, 0, 1);
+  const safeFaceBleed = clamp(Number.isFinite(Number(faceBleed)) ? Number(faceBleed) : 1, 0, 1);
   const extent = safeLayers * safeDepth;
 
   const baseRotation = useMemo(() => ({ x: -safeTilt * 0.32, y: safeTilt * 0.42 }), [safeTilt]);
@@ -87,11 +89,11 @@ const DepthText = ({
           index,
           color: gradientDepth
             ? getFadeColor(depthColor, index, safeLayers, outline)
-            : getLayerColor(faceColor, depthColor, index, safeLayers),
+            : getLayerColor(faceColor, depthColor, index, safeLayers, safeFaceBleed),
           transform: `translateZ(calc(var(--depth-text-grow, 1) * ${(-index * safeDepth).toFixed(2)}px))`
         };
       }),
-    [safeLayers, safeDepth, faceColor, depthColor, gradientDepth, outline]
+    [safeLayers, safeDepth, faceColor, depthColor, gradientDepth, outline, safeFaceBleed]
   );
 
   useEffect(() => {
