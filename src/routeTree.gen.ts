@@ -16,8 +16,6 @@ import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as TermosRouteImport } from './routes/termos'
-import { Route as ProjetosBlackGoldBarberRouteImport } from './routes/projetos/black-gold-barber'
-import { Route as ProjetosBlackGoldBarberAgendarRouteImport } from './routes/projetos/black-gold-barber_.agendar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,39 +52,24 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjetosBlackGoldBarberRoute = ProjetosBlackGoldBarberRouteImport.update({
-  id: '/black-gold-barber',
-  path: '/black-gold-barber',
-  getParentRoute: () => ProjetosRoute,
-} as any)
-const ProjetosBlackGoldBarberAgendarRoute =
-  ProjetosBlackGoldBarberAgendarRouteImport.update({
-    id: '/black-gold-barber_/agendar',
-    path: '/black-gold-barber/agendar',
-    getParentRoute: () => ProjetosRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/como-funciona': typeof ComoFuncionaRoute
   '/contato': typeof ContatoRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/projetos': typeof ProjetosRouteWithChildren
+  '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
   '/termos': typeof TermosRoute
-  '/projetos/black-gold-barber': typeof ProjetosBlackGoldBarberRoute
-  '/projetos/black-gold-barber/agendar': typeof ProjetosBlackGoldBarberAgendarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/como-funciona': typeof ComoFuncionaRoute
   '/contato': typeof ContatoRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/projetos': typeof ProjetosRouteWithChildren
+  '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
   '/termos': typeof TermosRoute
-  '/projetos/black-gold-barber': typeof ProjetosBlackGoldBarberRoute
-  '/projetos/black-gold-barber/agendar': typeof ProjetosBlackGoldBarberAgendarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -94,11 +77,9 @@ export interface FileRoutesById {
   '/como-funciona': typeof ComoFuncionaRoute
   '/contato': typeof ContatoRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/projetos': typeof ProjetosRouteWithChildren
+  '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
   '/termos': typeof TermosRoute
-  '/projetos/black-gold-barber': typeof ProjetosBlackGoldBarberRoute
-  '/projetos/black-gold-barber_/agendar': typeof ProjetosBlackGoldBarberAgendarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -110,8 +91,6 @@ export interface FileRouteTypes {
     | '/projetos'
     | '/servicos'
     | '/termos'
-    | '/projetos/black-gold-barber'
-    | '/projetos/black-gold-barber/agendar'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -121,8 +100,6 @@ export interface FileRouteTypes {
     | '/projetos'
     | '/servicos'
     | '/termos'
-    | '/projetos/black-gold-barber'
-    | '/projetos/black-gold-barber/agendar'
   id:
     | '__root__'
     | '/'
@@ -132,8 +109,6 @@ export interface FileRouteTypes {
     | '/projetos'
     | '/servicos'
     | '/termos'
-    | '/projetos/black-gold-barber'
-    | '/projetos/black-gold-barber_/agendar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -141,7 +116,7 @@ export interface RootRouteChildren {
   ComoFuncionaRoute: typeof ComoFuncionaRoute
   ContatoRoute: typeof ContatoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
-  ProjetosRoute: typeof ProjetosRouteWithChildren
+  ProjetosRoute: typeof ProjetosRoute
   ServicosRoute: typeof ServicosRoute
   TermosRoute: typeof TermosRoute
 }
@@ -197,43 +172,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projetos/black-gold-barber': {
-      id: '/projetos/black-gold-barber'
-      path: '/black-gold-barber'
-      fullPath: '/projetos/black-gold-barber'
-      preLoaderRoute: typeof ProjetosBlackGoldBarberRouteImport
-      parentRoute: typeof ProjetosRoute
-    }
-    '/projetos/black-gold-barber_/agendar': {
-      id: '/projetos/black-gold-barber_/agendar'
-      path: '/black-gold-barber/agendar'
-      fullPath: '/projetos/black-gold-barber/agendar'
-      preLoaderRoute: typeof ProjetosBlackGoldBarberAgendarRouteImport
-      parentRoute: typeof ProjetosRoute
-    }
   }
 }
-
-interface ProjetosRouteChildren {
-  ProjetosBlackGoldBarberRoute: typeof ProjetosBlackGoldBarberRoute
-  ProjetosBlackGoldBarberAgendarRoute: typeof ProjetosBlackGoldBarberAgendarRoute
-}
-
-const ProjetosRouteChildren: ProjetosRouteChildren = {
-  ProjetosBlackGoldBarberRoute: ProjetosBlackGoldBarberRoute,
-  ProjetosBlackGoldBarberAgendarRoute: ProjetosBlackGoldBarberAgendarRoute,
-}
-
-const ProjetosRouteWithChildren = ProjetosRoute._addFileChildren(
-  ProjetosRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComoFuncionaRoute: ComoFuncionaRoute,
   ContatoRoute: ContatoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
-  ProjetosRoute: ProjetosRouteWithChildren,
+  ProjetosRoute: ProjetosRoute,
   ServicosRoute: ServicosRoute,
   TermosRoute: TermosRoute,
 }
