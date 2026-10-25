@@ -5,3 +5,4 @@
 - [x] Add the uploaded 3D character to the Home center with mouse parallax, touch float and reduced-motion support.
 - [x] Apply the original GradientASCII background to Home and verify rendering, interaction and mobile layout without publishing.
 - [x] Give the Home title 3D layered depth in dark blue fading toward black, verified on desktop and phone without publishing.
+- [ ] Black Gold Barber integration: PAUSED by user. Inventory done; awaiting explicit instructions before any change or deletion. Uploaded source was incomplete (only index.html, agendar.html, README.md — no CSS/JS/images).
