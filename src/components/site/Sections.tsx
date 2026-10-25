@@ -118,7 +118,7 @@ export function Projects() {
                 <h3 className="font-display text-lg font-semibold">{p.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
                 {p.demoUrl ? (
-                  <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">Visualizar projeto <ExternalLink className="h-4 w-4" /></a>
+                  <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">Ver projeto <ExternalLink className="h-4 w-4" /></a>
                 ) : (
                   <span className="btn-ghost mt-5 cursor-not-allowed opacity-60" aria-disabled="true">Demonstração em breve</span>
                 )}

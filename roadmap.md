@@ -6,3 +6,4 @@
 - [x] Apply the original GradientASCII background to Home and verify rendering, interaction and mobile layout without publishing.
 - [x] Give the Home title 3D layered depth in dark blue fading toward black, verified on desktop and phone without publishing.
 - [x] Black Gold Barber integration cancelled by user: all files created for it removed (assets, config, components, routes); rest of the portfolio untouched.
+- [x] First Projects card renamed "Black Gold Barber" with the new description and a "Ver projeto" button linking to the hosted demo in a new tab; other cards and all other sections untouched.
