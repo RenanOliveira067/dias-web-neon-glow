@@ -5,11 +5,11 @@ import loja from "@/assets/projeto-loja.jpg";
 // Projetos demonstrativos (fictícios). Cole o endereço real da demo em "demoUrl".
 export const projects = [
   {
-    name: "Barbearia Elite",
+    name: "Black Gold Barber",
     description:
-      "Site com serviços, preços ilustrativos, galeria e agendamento pelo WhatsApp.",
+      "Site profissional para barbearia, com apresentação de serviços, galeria de imagens e agendamento online.",
     image: barbearia,
-    demoUrl: "",
+    demoUrl: "https://renanoliveira067.github.io/black-gold-barber/",
   },
   {
     name: "Sabor da Casa",
