@@ -44,7 +44,7 @@ export function Hero() {
         </h1>
         <HeroCharacter />
         <p className="home-intro-description fade-up relative text-left text-base text-muted-foreground md:text-lg">
-          Criamos sites modernos, responsivos e pensados para apresentar seu negócio na internet e facilitar o contato com seus clientes.
+          Eu crio sites modernos, responsivos e pensados para apresentar seu negócio na internet e facilitar o contato com seus clientes.
         </p>
     </section>
   );
