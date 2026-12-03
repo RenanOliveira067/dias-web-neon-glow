@@ -99,13 +99,13 @@ function ServiceCard({ icon: Icon, title, text }: (typeof services)[number]) {
           aria-controls={`${id}-description`}
           id={`${id}-trigger`}
           onClick={(event) => { event.stopPropagation(); toggle(); }}
-          className="h-auto w-full items-start justify-between gap-4 whitespace-normal rounded-none p-0 text-left hover:bg-transparent [&_svg]:size-5"
+          className="h-auto w-full items-center justify-between gap-4 whitespace-normal rounded-none p-0 text-left hover:bg-transparent [&_svg]:size-5"
         >
-          <span className="min-w-0 flex-1">
-            <span className="grid h-11 w-11 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-            <span className="mt-5 block font-display text-lg font-semibold">{title}</span>
+          <span className="flex min-w-0 flex-1 items-center gap-3">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="min-w-0 font-display text-lg font-semibold">{title}</span>
           </span>
-          <ChevronDown aria-hidden="true" className={`mt-3 shrink-0 text-primary transition-transform duration-300 ${expanded ? "rotate-180" : "rotate-0"}`} />
+          <ChevronDown aria-hidden="true" className={`shrink-0 text-primary transition-transform duration-300 ${expanded ? "rotate-180" : "rotate-0"}`} />
         </Button>
       </h3>
       <div
