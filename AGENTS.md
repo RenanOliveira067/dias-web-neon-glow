@@ -11,3 +11,4 @@
 
 - Keep the Home opening composition scoped to `.home-intro` styles with normal-flow title and description; this reserves central space without changing shared section layouts or risking overlap.
 - Keep registry visual effects in their own components with adjacent TypeScript declarations; mount GradientASCII as an isolated Home background so the original renderer does not change content flow or block interactions.
+- Keep each Services card's expansion state local, with an accessible button and scoped CSS grid animation, so cards toggle independently without affecting other sections.

@@ -1,4 +1,5 @@
 # Home adjustments
+- [x] Make only Services cards independently expandable; preserve descriptions and verify desktop, mobile and keyboard behavior.
 - [x] Update the brand throughout the site.
 - [x] Reposition Home title and description, removing the initial badge and buttons while keeping the center empty.
 - [x] Verify desktop/mobile presentation, existing navigation and contact behavior; do not publish.

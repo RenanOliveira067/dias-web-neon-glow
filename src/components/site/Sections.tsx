@@ -1,13 +1,14 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
   Building2, Megaphone, Store, ShoppingBag, RefreshCw, Wrench, Smartphone,
-  MessageSquare, Sparkles, Cpu, ExternalLink, MessageCircle, CheckCircle2, AlertCircle,
+  MessageSquare, Sparkles, Cpu, ExternalLink, MessageCircle, CheckCircle2, AlertCircle, ChevronDown,
 } from "lucide-react";
 import { SectionHeading } from "./Layout";
 import { HeroCharacter } from "./HeroCharacter";
 import DepthText from "@/components/DepthText";
 import GradientASCII from "@/components/GradientASCII";
+import { Button } from "@/components/ui/button";
 import { projects } from "@/config/projects";
 import { site, whatsappLink } from "@/config/site";
 
@@ -83,19 +84,53 @@ const services = [
   },
 ];
 
+function ServiceCard({ icon: Icon, title, text }: (typeof services)[number]) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  const toggle = () => setExpanded((current) => !current);
+
+  return (
+    <li className="card-tech service-card min-w-0 cursor-pointer" onClick={toggle}>
+      <h3>
+        <Button
+          type="button"
+          variant="ghost"
+          aria-expanded={expanded}
+          aria-controls={`${id}-description`}
+          id={`${id}-trigger`}
+          onClick={(event) => { event.stopPropagation(); toggle(); }}
+          className="h-auto w-full items-start justify-between gap-4 whitespace-normal rounded-none p-0 text-left hover:bg-transparent [&_svg]:size-5"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="grid h-11 w-11 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="mt-5 block font-display text-lg font-semibold">{title}</span>
+          </span>
+          <ChevronDown aria-hidden="true" className={`mt-3 shrink-0 text-primary transition-transform duration-300 ${expanded ? "rotate-180" : "rotate-0"}`} />
+        </Button>
+      </h3>
+      <div
+        id={`${id}-description`}
+        role="region"
+        aria-labelledby={`${id}-trigger`}
+        aria-hidden={!expanded}
+        className="service-card-description"
+        data-expanded={expanded}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 export function Services() {
   return (
     <section className="py-24">
       <div className="container-site">
         <SectionHeading eyebrow="Serviços" title="Soluções para cada tipo de negócio" text="Todos os serviços com orçamento sob consulta, de acordo com as necessidades do seu projeto." />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="card-tech flex flex-col">
-              <span className="grid h-11 w-11 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-              <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
-            </li>
-          ))}
+        <ul className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => <ServiceCard key={service.title} {...service} />)}
         </ul>
       </div>
     </section>
