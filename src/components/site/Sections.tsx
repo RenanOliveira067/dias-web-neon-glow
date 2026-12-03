@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
   Building2, Megaphone, Store, ShoppingBag, RefreshCw, Wrench, Smartphone,
@@ -200,15 +200,95 @@ const steps = [
 ];
 
 export function Steps() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const nodeRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const [activeStep, setActiveStep] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [track, setTrack] = useState({ top: 0, height: 0 });
+
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const section = sectionRef.current;
+      const list = listRef.current;
+      const firstNode = nodeRefs.current[0];
+      const lastNode = nodeRefs.current[steps.length - 1];
+      if (!section || !list || !firstNode || !lastNode) return;
+
+      const sectionRect = section.getBoundingClientRect();
+      const listRect = list.getBoundingClientRect();
+      const firstRect = firstNode.getBoundingClientRect();
+      const lastRect = lastNode.getBoundingClientRect();
+      const firstCenter = firstRect.top + firstRect.height / 2 - listRect.top;
+      const lastCenter = lastRect.top + lastRect.height / 2 - listRect.top;
+      setTrack({ top: firstCenter, height: Math.max(0, lastCenter - firstCenter) });
+
+      const start = 96;
+      const end = window.innerHeight * 0.32;
+      const distance = Math.max(1, sectionRect.height + start - end);
+      const nextProgress = Math.min(1, Math.max(0, (start - sectionRect.top) / distance));
+      setProgress(nextProgress);
+      setActiveStep(Math.round(nextProgress * (steps.length - 1)));
+    };
+
+    const requestUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    return () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <section className="py-24">
-      <div className="container-site">
-        <SectionHeading eyebrow="Como funciona" title="Do primeiro contato à publicação" />
-        <ol className="grid gap-5 md:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s} className="card-tech">
-              <span className="font-display text-4xl font-bold text-gradient">0{i + 1}</span>
-              <p className="mt-4 text-sm text-foreground/90">{s}</p>
+    <section ref={sectionRef} className="process-timeline py-24" data-active-step={activeStep}>
+      <div className="container-site process-timeline-layout">
+        <div className="process-timeline-summary">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Como funciona</p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">Do primeiro contato à publicação</h2>
+          <div className="process-timeline-current" aria-hidden="true">
+            <span className="process-timeline-current-number">0{activeStep + 1}</span>
+            <span className="process-timeline-current-label">Etapa {activeStep + 1} de {steps.length}</span>
+          </div>
+        </div>
+
+        <ol ref={listRef} className="process-timeline-steps">
+          <li
+            className="process-timeline-track"
+            style={{ top: `${track.top}px`, height: `${track.height}px` }}
+            aria-hidden="true"
+          >
+            <span className="process-timeline-fill" style={{ transform: `scaleY(${progress})` }} />
+            <span
+              className="process-timeline-indicator"
+              style={{ transform: `translate(-50%, ${progress * track.height}px)` }}
+            />
+          </li>
+          {steps.map((step, index) => (
+            <li
+              key={step}
+              className="process-timeline-step"
+              data-step={index}
+              data-active={activeStep === index}
+              aria-current={activeStep === index ? "step" : undefined}
+            >
+              <span
+                ref={(node) => { nodeRefs.current[index] = node; }}
+                className="process-timeline-node"
+                aria-hidden="true"
+              />
+              <div className="process-timeline-step-content">
+                <span className="process-timeline-step-number">0{index + 1}</span>
+                <p>{step}</p>
+              </div>
             </li>
           ))}
         </ol>

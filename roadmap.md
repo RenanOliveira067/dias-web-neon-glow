@@ -1,4 +1,5 @@
 # Home adjustments
+- [x] Replace only “Como funciona” with a four-step vertical scroll timeline, verify real-scroll progress and responsive layouts without publishing.
 - [x] Make only Services cards independently expandable; preserve descriptions and verify desktop, mobile and keyboard behavior.
 - [x] Update the brand throughout the site.
 - [x] Reposition Home title and description, removing the initial badge and buttons while keeping the center empty.
