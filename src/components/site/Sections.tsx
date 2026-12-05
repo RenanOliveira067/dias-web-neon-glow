@@ -84,13 +84,11 @@ const services = [
   },
 ];
 
-function ServiceCard({ icon: Icon, title, text }: (typeof services)[number]) {
-  const [expanded, setExpanded] = useState(false);
+function ServiceCard({ icon: Icon, title, text, expanded, onToggle }: (typeof services)[number] & { expanded: boolean; onToggle: () => void }) {
   const id = useId();
-  const toggle = () => setExpanded((current) => !current);
 
   return (
-    <li className="card-tech service-card min-w-0 cursor-pointer" onClick={toggle}>
+    <li className="card-tech service-card min-w-0 cursor-pointer" onClick={onToggle}>
       <h3>
         <Button
           type="button"
@@ -98,8 +96,8 @@ function ServiceCard({ icon: Icon, title, text }: (typeof services)[number]) {
           aria-expanded={expanded}
           aria-controls={`${id}-description`}
           id={`${id}-trigger`}
-          onClick={(event) => { event.stopPropagation(); toggle(); }}
-          className="h-auto w-full items-center justify-between gap-4 whitespace-normal rounded-none p-0 text-left hover:bg-transparent [&_svg]:size-5"
+          onClick={(event) => { event.stopPropagation(); onToggle(); }}
+          className="min-h-11 h-auto w-full items-center justify-between gap-4 whitespace-normal rounded-none p-0 text-left hover:bg-transparent [&_svg]:size-5"
         >
           <span className="flex min-w-0 flex-1 items-center gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
@@ -124,13 +122,66 @@ function ServiceCard({ icon: Icon, title, text }: (typeof services)[number]) {
   );
 }
 
+function ServicesExplorer() {
+  const [selected, setSelected] = useState(0);
+  const id = useId();
+  const current = services[selected] ?? services[0]!;
+  const CurrentIcon = current.icon;
+
+  return (
+    <div className="services-explorer" data-testid="services-desktop">
+      <div role="tablist" aria-orientation="vertical" aria-label="Soluções" className="services-explorer-list">
+        {services.map(({ icon: Icon, title }, index) => (
+          <button
+            key={title}
+            type="button"
+            role="tab"
+            id={`${id}-tab-${index}`}
+            aria-selected={selected === index}
+            aria-controls={`${id}-panel`}
+            tabIndex={selected === index ? 0 : -1}
+            onClick={() => setSelected(index)}
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+              event.preventDefault();
+              const next = (index + (event.key === "ArrowDown" ? 1 : -1) + services.length) % services.length;
+              setSelected(next);
+              document.getElementById(`${id}-tab-${next}`)?.focus();
+            }}
+            className="services-explorer-item"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="min-w-0 font-display text-base font-semibold">{title}</span>
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${selected}`} className="card-tech services-explorer-panel">
+        <div key={selected} className="services-explorer-content">
+          <span className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary"><CurrentIcon className="h-6 w-6" aria-hidden="true" /></span>
+          <h3 className="mt-6 font-display text-2xl font-semibold">{current.title}</h3>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">{current.text}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Services() {
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="py-24">
       <div className="container-site">
         <SectionHeading eyebrow="Serviços" title="Soluções para cada tipo de negócio" text="Todos os serviços com orçamento sob consulta, de acordo com as necessidades do seu projeto." />
-        <ul className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => <ServiceCard key={service.title} {...service} />)}
+        <ServicesExplorer />
+        <ul className="services-accordion grid items-start gap-4" data-testid="services-mobile">
+          {services.map((service, index) => (
+            <ServiceCard
+              key={service.title}
+              {...service}
+              expanded={open === index}
+              onToggle={() => setOpen((current) => (current === index ? null : index))}
+            />
+          ))}
         </ul>
       </div>
     </section>

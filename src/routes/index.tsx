@@ -18,8 +18,8 @@ export const Route = createFileRoute("/")({
       <Hero />
       <Services />
       <Projects />
-      <Features />
       <Steps />
+      <Features />
       <Contact />
     </Layout>
   ),
