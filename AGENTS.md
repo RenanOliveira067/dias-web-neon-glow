@@ -12,3 +12,4 @@
 - Keep the Home opening composition scoped to `.home-intro` styles with normal-flow title and description; this reserves central space without changing shared section layouts or risking overlap.
 - Keep registry visual effects in their own components with adjacent TypeScript declarations; mount GradientASCII as an isolated Home background so the original renderer does not change content flow or block interactions.
 - Services render a desktop tab list + panel (lg and up) and a mobile single-open accordion from the same `services` array, toggled by CSS; keeps one data source and accessible semantics per layout.
+- Projects render a CSS scroll-snap carousel with dot indicators below md and the 3-column grid from md up, from the same list; no carousel library needed.

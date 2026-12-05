@@ -189,18 +189,49 @@ export function Services() {
 }
 
 export function Projects() {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const items = Array.from(track.children) as HTMLElement[];
+      const left = track.getBoundingClientRect().left;
+      let best = 0;
+      let bestDist = Infinity;
+      items.forEach((item, i) => {
+        const d = Math.abs(item.getBoundingClientRect().left - left);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      setActive(best);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => { track.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
+  }, []);
+
+  const goTo = (index: number) => {
+    const track = trackRef.current;
+    const item = track?.children[index] as HTMLElement | undefined;
+    if (!track || !item) return;
+    track.scrollTo({ left: item.offsetLeft - track.offsetLeft, behavior: "smooth" });
+  };
+
   return (
     <section className="py-24">
       <div className="container-site">
         <SectionHeading eyebrow="Projetos" title="Projetos demonstrativos" text="Exemplos criados para mostrar estilos e recursos possíveis. Não são trabalhos de clientes reais." />
-        <ul className="grid gap-6 md:grid-cols-3">
-          {projects.map((p) => (
-            <li key={p.name} className="card-tech group overflow-hidden p-0">
+        <ul ref={trackRef} className="projects-track" aria-label="Projetos demonstrativos" data-testid="projects-track">
+          {projects.map((p, i) => (
+            <li key={p.name} className="card-tech projects-card group overflow-hidden p-0" aria-label={`Projeto ${i + 1} de ${projects.length}`}>
               <div className="relative overflow-hidden">
                 <img src={p.image} alt={`Prévia do site demonstrativo ${p.name}`} width={1200} height={800} loading="lazy" className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full border border-primary/40 bg-background/80 px-3 py-1 text-xs text-primary backdrop-blur">Projeto demonstrativo</span>
               </div>
-              <div className="p-6">
+              <div className="projects-card-body p-6">
                 <h3 className="font-display text-lg font-semibold">{p.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
                 {p.demoUrl ? (
@@ -212,6 +243,19 @@ export function Projects() {
             </li>
           ))}
         </ul>
+        <div className="projects-dots" role="group" aria-label="Escolher projeto">
+          {projects.map((p, i) => (
+            <button
+              key={p.name}
+              type="button"
+              className="projects-dot"
+              data-active={active === i}
+              aria-current={active === i ? "true" : undefined}
+              aria-label={`Ver projeto ${i + 1}: ${p.name}`}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
