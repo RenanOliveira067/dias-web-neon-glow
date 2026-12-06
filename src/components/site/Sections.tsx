@@ -209,6 +209,7 @@ export function Projects() {
       setActive(best);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
     track.addEventListener("scroll", onScroll, { passive: true });
     return () => { track.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
   }, []);
