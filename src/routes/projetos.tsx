@@ -7,10 +7,10 @@ export const Route = createFileRoute("/projetos")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Projetos demonstrativos — RENAN DIAS" },
-      { name: "description", content: "Conheça exemplos de sites demonstrativos para barbearia, restaurante e loja de roupas." },
-      { property: "og:title", content: "Projetos demonstrativos — RENAN DIAS" },
-      { property: "og:description", content: "Conheça exemplos de sites demonstrativos para barbearia, restaurante e loja de roupas." },
+      { title: "Projetos selecionados — RENAN DIAS" },
+      { name: "description", content: "Conheça projetos conceituais para barbearia, restaurante e loja de roupas." },
+      { property: "og:title", content: "Projetos selecionados — RENAN DIAS" },
+      { property: "og:description", content: "Conheça projetos conceituais para barbearia, restaurante e loja de roupas." },
     ],
   }),
   component: () => (

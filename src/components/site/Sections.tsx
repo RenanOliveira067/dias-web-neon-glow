@@ -2,51 +2,45 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
   Building2, Megaphone, Store, ShoppingBag, RefreshCw, Wrench, Smartphone,
-  MessageSquare, Sparkles, Cpu, ExternalLink, MessageCircle, CheckCircle2, AlertCircle, ChevronDown,
+  MessageSquare, Gauge, Palette, Search, LifeBuoy, ArrowRight, ArrowUpRight, MessageCircle, CheckCircle2, AlertCircle, ChevronDown,
+  MonitorSmartphone, Sparkles, PenTool,
 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import heroBg from "@/assets/hero-bg.png.asset.json";
 import { SectionHeading } from "./Layout";
 import { HeroCharacter } from "./HeroCharacter";
-import DepthText from "@/components/DepthText";
-import GradientASCII from "@/components/GradientASCII";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/config/projects";
 import { site, whatsappLink } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="home-intro relative overflow-hidden">
+    <section className="home-intro relative overflow-hidden" id="inicio">
       <div className="home-intro-background" aria-hidden="true">
-        <GradientASCII />
+        <img src={heroBg.url} alt="" width={1672} height={941} fetchPriority="high" decoding="async" />
+        <span className="home-intro-particles" />
       </div>
-        <h1 className="home-intro-title fade-up relative">
-          <DepthText
-            text="Seu negócio merece um"
-            className="font-display block"
-            fontSize="clamp(1.75rem, 6.4vw, 4.5rem)"
-            fontWeight={800}
-            faceColor="var(--foreground)"
-            depthColor="var(--depth-blue)"
-            faceBleed={0.12}
-            layers={44}
-            depth={3}
-          />
-          <DepthText
-            text="site profissional."
-            className="font-display block"
-            fontSize="clamp(1.75rem, 6.4vw, 4.5rem)"
-            fontWeight={800}
-            faceColor="var(--primary-glow)"
-            depthColor="var(--depth-blue)"
-            faceBleed={0.12}
-            layers={44}
-            depth={3}
-            style={{ marginTop: "0.14em" }}
-          />
-        </h1>
+      <div className="container-site home-intro-grid">
+        <div className="home-intro-copy fade-up">
+          <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Desenvolvimento web <span className="text-accent-cyan">&amp; design</span></p>
+          <h1 className="home-intro-title font-display">
+            Seu negócio merece um <span className="text-accent-cyan">site profissional.</span>
+          </h1>
+          <p className="home-intro-description">
+            Crio sites modernos, rápidos e personalizados para fortalecer sua presença digital e transformar visitantes em clientes.
+          </p>
+          <div className="home-intro-actions">
+            <Link to="/" hash="contato" className="btn-primary">Solicitar orçamento <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/" hash="projetos" className="btn-outline">Conhecer meus projetos</Link>
+          </div>
+          <ul className="home-intro-badges" aria-label="Características">
+            <li><MonitorSmartphone aria-hidden="true" /> Responsivo</li>
+            <li><Sparkles aria-hidden="true" /> Moderno</li>
+            <li><PenTool aria-hidden="true" /> Personalizado</li>
+          </ul>
+        </div>
         <HeroCharacter />
-        <p className="home-intro-description fade-up relative text-left text-base text-muted-foreground md:text-lg">
-          Eu crio sites modernos, responsivos e pensados para apresentar seu negócio na internet e facilitar o contato com seus clientes.
-        </p>
+      </div>
     </section>
   );
 }
@@ -169,9 +163,9 @@ function ServicesExplorer() {
 export function Services() {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section className="py-24">
+    <section className="section" id="servicos">
       <div className="container-site">
-        <SectionHeading eyebrow="Serviços" title="Soluções para cada tipo de negócio" text="Todos os serviços com orçamento sob consulta, de acordo com as necessidades do seu projeto." />
+        <SectionHeading eyebrow="Serviços" title="Soluções digitais para seu negócio" text="Cada projeto é desenvolvido de acordo com as necessidades e os objetivos do seu negócio, com orçamento personalizado." />
         <ServicesExplorer />
         <ul className="services-accordion grid items-start gap-4" data-testid="services-mobile">
           {services.map((service, index) => (
@@ -222,23 +216,23 @@ export function Projects() {
   };
 
   return (
-    <section className="py-24">
+    <section className="section" id="projetos">
       <div className="container-site">
-        <SectionHeading eyebrow="Projetos" title="Projetos demonstrativos" text="Exemplos criados para mostrar estilos e recursos possíveis. Não são trabalhos de clientes reais." />
-        <ul ref={trackRef} className="projects-track" aria-label="Projetos demonstrativos" data-testid="projects-track">
+        <SectionHeading eyebrow="Portfólio" title="Projetos selecionados" text="Explore projetos conceituais desenvolvidos para diferentes segmentos, combinando design, funcionalidade e experiência digital." />
+        <ul ref={trackRef} className="projects-track" aria-label="Projetos selecionados" data-testid="projects-track">
           {projects.map((p, i) => (
             <li key={p.name} className="card-tech projects-card group overflow-hidden p-0" aria-label={`Projeto ${i + 1} de ${projects.length}`}>
               <div className="relative overflow-hidden">
-                <img src={p.image} alt={`Prévia do site demonstrativo ${p.name}`} width={1200} height={800} loading="lazy" className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute left-3 top-3 rounded-full border border-primary/40 bg-background/80 px-3 py-1 text-xs text-primary backdrop-blur">Projeto demonstrativo</span>
+                <img src={p.image} alt={`Prévia do site conceitual ${p.name}`} width={1448} height={1086} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <span className="absolute left-3 top-3 rounded-full border border-border bg-background/80 px-2.5 py-0.5 text-[11px] text-muted-foreground backdrop-blur">Projeto conceitual</span>
               </div>
               <div className="projects-card-body p-6">
                 <h3 className="font-display text-lg font-semibold">{p.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
                 {p.demoUrl ? (
-                  <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">Ver projeto <ExternalLink className="h-4 w-4" /></a>
+                  <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">Explorar projeto <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
                 ) : (
-                  <span className="btn-ghost mt-5 cursor-not-allowed opacity-60" aria-disabled="true">Demonstração em breve</span>
+                  <span className="btn-ghost mt-5 cursor-not-allowed opacity-60" aria-disabled="true">Explorar projeto · em breve</span>
                 )}
               </div>
             </li>
@@ -263,23 +257,27 @@ export function Projects() {
 }
 
 const features = [
-  { icon: Smartphone, title: "Design adaptado", text: "Layouts pensados para celulares, tablets e computadores." },
-  { icon: MessageSquare, title: "Comunicação clara", text: "Você acompanha cada etapa durante o desenvolvimento." },
-  { icon: Sparkles, title: "Soluções personalizadas", text: "Cada site é planejado de acordo com o seu negócio." },
-  { icon: Cpu, title: "Ferramentas modernas e IA", text: "Inteligência artificial como apoio para agilizar o desenvolvimento." },
+  { icon: Smartphone, title: "Design responsivo", text: "Experiência adaptada para celulares, tablets e computadores." },
+  { icon: Gauge, title: "Desempenho", text: "Desenvolvimento com foco em velocidade e eficiência." },
+  { icon: Palette, title: "Design personalizado", text: "Identidade visual alinhada ao seu negócio." },
+  { icon: MessageSquare, title: "Comunicação direta", text: "Acompanhamento durante o desenvolvimento." },
+  { icon: Search, title: "Estrutura para SEO", text: "Preparação técnica para mecanismos de busca." },
+  { icon: LifeBuoy, title: "Suporte e manutenção", text: "Atualizações conforme o serviço contratado." },
 ];
 
 export function Features() {
   return (
-    <section className="border-y border-border bg-card/30 py-24">
+    <section className="section" id="diferenciais">
       <div className="container-site">
-        <SectionHeading eyebrow="Diferenciais" title="Por que RENAN DIAS" />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading eyebrow="Diferenciais" title="O que torna meu trabalho diferente?" />
+        <ul className="features-grid">
           {features.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="text-center">
-              <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-primary/30 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-              <h3 className="mt-4 font-display font-semibold">{title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+            <li key={title} className="feature-item">
+              <span className="icon-tile"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+              <div className="min-w-0">
+                <h3 className="font-display text-base font-semibold">{title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -288,11 +286,67 @@ export function Features() {
   );
 }
 
+export function About() {
+  return (
+    <section className="section" id="sobre">
+      <div className="container-site">
+        <div className="about-card">
+          <div className="about-monogram" aria-hidden="true"><span>RD</span></div>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Sobre mim</p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">Prazer, sou Renan Dias.</h2>
+            <p className="mt-4 max-w-2xl text-muted-foreground md:text-lg">Trabalho com desenvolvimento de sites e soluções digitais personalizadas, unindo design, tecnologia e funcionalidade para ajudar negócios a construírem uma presença digital profissional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export const faqs = [
+  { q: "Quanto custa criar um site?", a: "O valor depende do tipo de site, da quantidade de páginas e dos recursos necessários. Depois de entender o seu projeto, envio um orçamento personalizado." },
+  { q: "Quanto tempo leva o desenvolvimento?", a: "O prazo varia conforme o escopo do projeto. Ele é definido junto com o orçamento, antes do início do desenvolvimento." },
+  { q: "Meu site funcionará no celular?", a: "Sim. Todos os sites que desenvolvo são responsivos e se adaptam a celulares, tablets e computadores." },
+  { q: "Posso solicitar alterações?", a: "Sim. Durante o desenvolvimento apresento o site para sua aprovação, e os ajustes são feitos conforme o que for combinado na proposta." },
+  { q: "Você oferece manutenção?", a: "Sim. Ofereço manutenção e atualizações, como troca de textos e imagens e ajustes visuais, de acordo com o serviço contratado." },
+  { q: "Como funciona a hospedagem e o domínio?", a: "Explico as opções de hospedagem e de domínio durante o planejamento e oriento você na escolha. As condições são definidas na proposta de cada projeto." },
+];
+
+export function FAQ() {
+  const [open, setOpen] = useState<number | null>(null);
+  const id = useId();
+  return (
+    <section className="section" id="faq">
+      <div className="container-site max-w-3xl">
+        <SectionHeading eyebrow="Dúvidas" title="Perguntas frequentes" />
+        <ul className="grid gap-3" data-testid="faq-list">
+          {faqs.map((f, i) => {
+            const expanded = open === i;
+            return (
+              <li key={f.q} className="faq-item" data-expanded={expanded}>
+                <h3>
+                  <button type="button" id={`${id}-q${i}`} aria-expanded={expanded} aria-controls={`${id}-a${i}`} onClick={() => setOpen(expanded ? null : i)} className="faq-trigger">
+                    <span className="min-w-0">{f.q}</span>
+                    <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
+                  </button>
+                </h3>
+                <div id={`${id}-a${i}`} role="region" aria-labelledby={`${id}-q${i}`} aria-hidden={!expanded} className="service-card-description" data-expanded={expanded}>
+                  <div className="min-h-0 overflow-hidden"><p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{f.a}</p></div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 const steps = [
-  "Conversamos sobre as necessidades do negócio.",
-  "Definimos o escopo e enviamos o orçamento.",
-  "Desenvolvemos e apresentamos o site para aprovação.",
-  "Após os ajustes combinados, publicamos o projeto conforme o contrato.",
+  { title: "Descoberta", text: "Entendo seu negócio, objetivos e necessidades." },
+  { title: "Planejamento", text: "Defino a proposta, funcionalidades e orçamento." },
+  { title: "Desenvolvimento", text: "Crio o site e apresento para sua aprovação." },
+  { title: "Publicação", text: "Realizo os ajustes finais e publico o projeto conforme o combinado." },
 ];
 
 export function Steps() {
@@ -345,11 +399,11 @@ export function Steps() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="process-timeline py-24" data-active-step={activeStep}>
+    <section ref={sectionRef} className="process-timeline section" id="como-funciona" data-active-step={activeStep}>
       <div className="container-site process-timeline-layout">
         <div className="process-timeline-summary">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Como funciona</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">Do primeiro contato à publicação</h2>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">Da ideia à publicação</h2>
           <div className="process-timeline-current" aria-hidden="true">
             <span className="process-timeline-current-number">0{activeStep + 1}</span>
             <span className="process-timeline-current-label">Etapa {activeStep + 1} de {steps.length}</span>
@@ -370,7 +424,7 @@ export function Steps() {
           </li>
           {steps.map((step, index) => (
             <li
-              key={step}
+              key={step.title}
               className="process-timeline-step"
               data-step={index}
               data-active={activeStep === index}
@@ -382,8 +436,8 @@ export function Steps() {
                 aria-hidden="true"
               />
               <div className="process-timeline-step-content">
-                <span className="process-timeline-step-number">0{index + 1}</span>
-                <p>{step}</p>
+                <span className="process-timeline-step-number">0{index + 1} — {step.title}</span>
+                <p>{step.text}</p>
               </div>
             </li>
           ))}
@@ -433,22 +487,19 @@ export function Contact() {
   const field = "w-full rounded-lg border border-input bg-background/60 px-4 py-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40";
 
   return (
-    <section className="relative overflow-hidden py-24">
-      <div className="hero-glow opacity-60" aria-hidden="true" />
-      <div className="container-site relative grid gap-12 lg:grid-cols-2">
+    <section className="section relative overflow-hidden" id="contato">
+      <div className="container-site relative grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contato</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Vamos tirar seu projeto do papel?</h2>
-          <p className="mt-5 max-w-lg text-muted-foreground">Conte um pouco sobre seu negócio e o site que você deseja criar. Vamos conversar sobre a melhor solução para você.</p>
-          {wa ? (
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Vamos construir algo incrível?</h2>
+          <p className="mt-5 max-w-lg text-muted-foreground">Conte um pouco sobre seu negócio e receba uma proposta personalizada para seu projeto.</p>
+          {wa && (
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8"><MessageCircle className="h-4 w-4" /> Solicitar orçamento pelo WhatsApp</a>
-          ) : (
-            <p className="mt-8 rounded-lg border border-border bg-card/60 p-4 text-sm text-muted-foreground">O WhatsApp de atendimento ainda não foi configurado. Em breve você poderá falar conosco por lá.</p>
           )}
           {site.email && <p className="mt-6 text-sm text-muted-foreground">Ou escreva para <a className="text-primary underline-offset-4 hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>}
         </div>
 
-        <form onSubmit={onSubmit} noValidate className="card-tech space-y-4" aria-label="Formulário de orçamento">
+        <form onSubmit={onSubmit} noValidate className="card-tech grid gap-4 sm:grid-cols-2" aria-label="Formulário de orçamento">
           {[
             { id: "nome", label: "Nome", ph: "Seu nome" },
             { id: "empresa", label: "Nome da empresa", ph: "Opcional" },
@@ -459,7 +510,7 @@ export function Contact() {
               {errors[f.id] && <p id={`${f.id}-err`} className="mt-1 text-xs text-destructive">{errors[f.id]}</p>}
             </div>
           ))}
-          <div>
+          <div className="sm:col-span-2">
             <label htmlFor="tipo" className="mb-1.5 block text-sm font-medium">Tipo de site</label>
             <select id="tipo" name="tipo" defaultValue="" className={field} aria-invalid={!!errors["tipo"]}>
               <option value="" disabled>Selecione</option>
@@ -467,18 +518,18 @@ export function Contact() {
             </select>
             {errors["tipo"] && <p className="mt-1 text-xs text-destructive">{errors["tipo"]}</p>}
           </div>
-          <div>
+          <div className="sm:col-span-2">
             <label htmlFor="descricao" className="mb-1.5 block text-sm font-medium">Descrição do projeto</label>
             <textarea id="descricao" name="descricao" rows={4} maxLength={1000} placeholder="Conte o que você precisa" className={field} aria-invalid={!!errors["descricao"]} />
             {errors["descricao"] && <p className="mt-1 text-xs text-destructive">{errors["descricao"]}</p>}
           </div>
-          <button type="submit" className="btn-primary w-full">Enviar solicitação</button>
-          <div aria-live="polite">
+          <button type="submit" className="btn-primary w-full sm:col-span-2">Enviar solicitação</button>
+          <div aria-live="polite" className="sm:col-span-2">
             {status === "sent" && (
               <p className="flex gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /> Sua mensagem foi preparada. Conclua o envio na janela que abriu{wa ? " do WhatsApp" : " do seu e-mail"}.</p>
             )}
             {status === "unconfigured" && (
-              <p className="flex gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm"><AlertCircle className="h-5 w-5 shrink-0 text-destructive" /> O envio ainda não está disponível: nenhum canal de contato foi configurado. Sua mensagem não foi enviada.</p>
+              <p className="flex gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm"><AlertCircle className="h-5 w-5 shrink-0 text-destructive" /> O envio ainda não está disponível no momento. Sua mensagem não foi enviada.</p>
             )}
           </div>
         </form>
