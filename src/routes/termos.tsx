@@ -20,7 +20,7 @@ export const Route = createFileRoute("/termos")({
       <h2>Orçamentos</h2>
       <p>Os valores dos serviços são definidos sob consulta. Prazos, escopo e condições são estabelecidos em contrato específico para cada projeto.</p>
       <h2>Resultados</h2>
-      <p>Não garantimos resultados comerciais, como aumento de vendas ou de visitas.</p>
+      <p>Não garanto resultados comerciais, como aumento de vendas ou de visitas.</p>
       <h2>Propriedade intelectual</h2>
       <p>Textos, imagens e identidade visual deste site pertencem a RENAN DIAS, salvo indicação em contrário.</p>
     </LegalPage>

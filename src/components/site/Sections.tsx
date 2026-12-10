@@ -10,6 +10,7 @@ import heroBg from "@/assets/hero-bg.png.asset.json";
 import { SectionHeading } from "./Layout";
 import { HeroCharacter } from "./HeroCharacter";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { projects } from "@/config/projects";
 import { site, whatsappLink } from "@/config/site";
 
@@ -119,14 +120,15 @@ function ServiceCard({ icon: Icon, title, text, expanded, onToggle }: (typeof se
 function ServicesExplorer() {
   const [selected, setSelected] = useState(0);
   const id = useId();
-  const current = services[selected] ?? services[0]!;
+  const current = services[selected] ?? services[0];
+  if (!current) return null;
   const CurrentIcon = current.icon;
 
   return (
     <div className="services-explorer" data-testid="services-desktop">
       <div role="tablist" aria-orientation="vertical" aria-label="Soluções" className="services-explorer-list">
         {services.map(({ icon: Icon, title }, index) => (
-          <button
+          <Button
             key={title}
             type="button"
             role="tab"
@@ -142,11 +144,11 @@ function ServicesExplorer() {
               setSelected(next);
               document.getElementById(`${id}-tab-${next}`)?.focus();
             }}
-            className="services-explorer-item"
+            variant="ghost" className="services-explorer-item h-auto justify-start whitespace-normal hover:bg-transparent"
           >
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
             <span className="min-w-0 font-display text-base font-semibold">{title}</span>
-          </button>
+          </Button>
         ))}
       </div>
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${selected}`} className="card-tech services-explorer-panel">
@@ -232,7 +234,14 @@ export function Projects() {
                 {p.demoUrl ? (
                   <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">Explorar projeto <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
                 ) : (
-                  <span className="btn-ghost mt-5 cursor-not-allowed opacity-60" aria-disabled="true">Explorar projeto · em breve</span>
+                  <Dialog>
+                    <DialogTrigger asChild><Button variant="ghost" className="btn-ghost mt-5 h-auto">Explorar projeto <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Button></DialogTrigger>
+                    <DialogContent className="max-w-3xl w-[calc(100%-32px)] max-h-[90svh] overflow-y-auto rounded-lg">
+                      <DialogTitle>{p.name}</DialogTitle>
+                      <DialogDescription>Projeto demonstrativo — {p.description} A demonstração navegável ainda não está disponível.</DialogDescription>
+                      <img src={p.image} alt={`Apresentação do projeto conceitual ${p.name}`} className="w-full rounded-md" />
+                    </DialogContent>
+                  </Dialog>
                 )}
               </div>
             </li>
@@ -240,10 +249,10 @@ export function Projects() {
         </ul>
         <div className="projects-dots" role="group" aria-label="Escolher projeto">
           {projects.map((p, i) => (
-            <button
+            <Button
               key={p.name}
               type="button"
-              className="projects-dot"
+              variant="ghost" className="projects-dot h-6 p-0 hover:bg-transparent"
               data-active={active === i}
               aria-current={active === i ? "true" : undefined}
               aria-label={`Ver projeto ${i + 1}: ${p.name}`}
@@ -325,10 +334,10 @@ export function FAQ() {
             return (
               <li key={f.q} className="faq-item" data-expanded={expanded}>
                 <h3>
-                  <button type="button" id={`${id}-q${i}`} aria-expanded={expanded} aria-controls={`${id}-a${i}`} onClick={() => setOpen(expanded ? null : i)} className="faq-trigger">
+                  <Button type="button" id={`${id}-q${i}`} aria-expanded={expanded} aria-controls={`${id}-a${i}`} onClick={() => setOpen(expanded ? null : i)} variant="ghost" className="faq-trigger h-auto justify-between whitespace-normal hover:bg-transparent">
                     <span className="min-w-0">{f.q}</span>
                     <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
-                  </button>
+                  </Button>
                 </h3>
                 <div id={`${id}-a${i}`} role="region" aria-labelledby={`${id}-q${i}`} aria-hidden={!expanded} className="service-card-description" data-expanded={expanded}>
                   <div className="min-h-0 overflow-hidden"><p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{f.a}</p></div>
@@ -523,7 +532,7 @@ export function Contact() {
             <textarea id="descricao" name="descricao" rows={4} maxLength={1000} placeholder="Conte o que você precisa" className={field} aria-invalid={!!errors["descricao"]} />
             {errors["descricao"] && <p className="mt-1 text-xs text-destructive">{errors["descricao"]}</p>}
           </div>
-          <button type="submit" className="btn-primary w-full sm:col-span-2">Enviar solicitação</button>
+          <Button type="submit" className="btn-primary h-auto w-full sm:col-span-2">Enviar solicitação</Button>
           <div aria-live="polite" className="sm:col-span-2">
             {status === "sent" && (
               <p className="flex gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /> Sua mensagem foi preparada. Conclua o envio na janela que abriu{wa ? " do WhatsApp" : " do seu e-mail"}.</p>

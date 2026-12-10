@@ -1,19 +1,21 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 
 const nav = [
-  { to: "/", label: "Início" },
-  { to: "/servicos", label: "Serviços" },
-  { to: "/projetos", label: "Projetos" },
-  { to: "/como-funciona", label: "Como funciona" },
-  { to: "/contato", label: "Contato" },
+  { hash: "inicio", label: "Início" },
+  { hash: "projetos", label: "Projetos" },
+  { hash: "servicos", label: "Serviços" },
+  { hash: "sobre", label: "Sobre mim" },
+  { hash: "como-funciona", label: "Como funciona" },
+  { hash: "contato", label: "Contato" },
 ] as const;
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+    <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-normal">
       <span className="grid h-8 w-8 place-items-center rounded-md border border-primary/40 bg-primary/10 text-primary">R</span>
       <span>RENAN <span className="text-primary">DIAS</span></span>
     </Link>
@@ -22,38 +24,51 @@ export function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-lg">
+    <header className="site-header sticky top-0 z-50 border-b border-border backdrop-blur-lg" data-scrolled={scrolled}>
       <div className="container-site flex h-16 items-center justify-between">
         <Logo />
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex gap-7 text-sm">
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex gap-5 text-sm">
             {nav.map((n) => (
-              <li key={n.to}>
-                <Link to={n.to} className="text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "text-foreground" }} activeOptions={{ exact: true }}>
+              <li key={n.hash}>
+                <Link to="/" hash={n.hash} className="text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "text-foreground" }} activeOptions={{ exact: true }}>
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <Link to="/contato" className="btn-primary hidden md:inline-flex">Solicitar orçamento</Link>
-        <button className="md:hidden p-2" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Link to="/" hash="contato" className="btn-primary hidden lg:inline-flex">Solicitar orçamento</Link>
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
-        </button>
+        </Button>
       </div>
-      {open && (
-        <nav aria-label="Menu móvel" className="border-t border-border md:hidden">
+      <nav id="mobile-navigation" aria-label="Menu móvel" className="mobile-nav lg:hidden" data-open={open} inert={!open}>
+        <div className="min-h-0 overflow-hidden">
           <ul className="container-site flex flex-col gap-1 py-4">
             {nav.map((n) => (
-              <li key={n.to}>
-                <Link to={n.to} onClick={() => setOpen(false)} className="block rounded-md px-2 py-2 text-muted-foreground hover:bg-secondary hover:text-foreground">{n.label}</Link>
+              <li key={n.hash}>
+                <Link to="/" hash={n.hash} onClick={() => setOpen(false)} className="block rounded-md px-2 py-2 text-muted-foreground hover:bg-secondary hover:text-foreground">{n.label}</Link>
               </li>
             ))}
-            <li className="pt-2"><Link to="/contato" onClick={() => setOpen(false)} className="btn-primary w-full">Solicitar orçamento</Link></li>
+            <li className="pt-2"><Link to="/" hash="contato" onClick={() => setOpen(false)} className="btn-primary w-full">Solicitar orçamento</Link></li>
           </ul>
-        </nav>
-      )}
+        </div>
+      </nav>
     </header>
   );
 }
@@ -61,15 +76,15 @@ function Header() {
 function Footer() {
   return (
     <footer className="border-t border-border bg-card/40">
-      <div className="container-site grid gap-10 py-12 md:grid-cols-3">
+      <div className="container-site grid gap-10 py-9 md:grid-cols-3">
         <div>
           <Logo />
-          <p className="mt-3 max-w-xs text-sm text-muted-foreground">Criação de sites modernos com auxílio de inteligência artificial.</p>
+          <p className="mt-3 max-w-xs text-sm text-muted-foreground">Desenvolvimento de sites profissionais e soluções digitais personalizadas.</p>
         </div>
         <nav aria-label="Rodapé">
           <h2 className="mb-3 text-sm font-semibold">Navegação</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            {nav.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-foreground">{n.label}</Link></li>)}
+            {nav.map((n) => <li key={n.hash}><Link to="/" hash={n.hash} className="hover:text-foreground">{n.label}</Link></li>)}
           </ul>
         </nav>
         <div>
@@ -78,7 +93,7 @@ function Footer() {
             {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-foreground">{site.email}</a></li>}
             {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">WhatsApp</a></li>}
             {site.instagram && <li><a href={site.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Instagram</a></li>}
-            <li><Link to="/contato" className="hover:text-foreground">Formulário de contato</Link></li>
+            <li><Link to="/" hash="contato" className="hover:text-foreground">Formulário de contato</Link></li>
           </ul>
         </div>
       </div>
@@ -108,9 +123,9 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div className="mx-auto mb-8 max-w-2xl text-center">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
+      <h2 className="mt-3 font-display text-2xl font-semibold tracking-normal md:text-3xl">{title}</h2>
       {text && <p className="mt-4 text-muted-foreground">{text}</p>}
     </div>
   );

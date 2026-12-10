@@ -16,6 +16,6 @@ export const site = {
 };
 
 export function whatsappLink(message: string = site.whatsappMessage) {
-  if (!site.whatsapp) return null;
+  if (!/^[1-9]\d{7,14}$/.test(site.whatsapp)) return null;
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
