@@ -9,6 +9,7 @@ import { Link } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.png.asset.json";
 import { SectionHeading } from "./Layout";
 import { HeroCharacter } from "./HeroCharacter";
+import { HeroAtmosphere } from "./HeroAtmosphere";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { projects } from "@/config/projects";
@@ -19,22 +20,22 @@ export function Hero() {
     <section className="home-intro relative overflow-hidden" id="inicio">
       <div className="home-intro-background" aria-hidden="true">
         <img src={heroBg.url} alt="" width={1672} height={941} fetchPriority="high" decoding="async" />
-        <span className="home-intro-particles" />
+        <HeroAtmosphere />
       </div>
       <div className="container-site home-intro-grid">
-        <div className="home-intro-copy fade-up">
-          <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Desenvolvimento web <span className="text-accent-cyan">&amp; design</span></p>
-          <h1 className="home-intro-title font-display">
-            Seu negócio merece um <span className="text-accent-cyan">site profissional.</span>
+        <div className="home-intro-copy">
+          <p className="eyebrow home-reveal home-reveal--1"><span className="eyebrow-line" aria-hidden="true" />Desenvolvimento web <span className="text-accent-cyan">&amp; design</span></p>
+          <h1 className="home-intro-title home-reveal home-reveal--2 font-display">
+            Seu negócio merece um <span className="home-title-highlight">site profissional.</span>
           </h1>
-          <p className="home-intro-description">
+          <p className="home-intro-description home-reveal home-reveal--3">
             Crio sites modernos, rápidos e personalizados para fortalecer sua presença digital e transformar visitantes em clientes.
           </p>
-          <div className="home-intro-actions">
+          <div className="home-intro-actions home-reveal home-reveal--4">
             <Link to="/" hash="contato" className="btn-primary">Solicitar orçamento <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <Link to="/" hash="projetos" className="btn-outline">Conhecer meus projetos</Link>
           </div>
-          <ul className="home-intro-badges" aria-label="Características">
+          <ul className="home-intro-badges home-reveal home-reveal--5" aria-label="Características">
             <li><MonitorSmartphone aria-hidden="true" /> Responsivo</li>
             <li><Sparkles aria-hidden="true" /> Moderno</li>
             <li><PenTool aria-hidden="true" /> Personalizado</li>

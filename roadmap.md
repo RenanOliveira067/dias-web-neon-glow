@@ -16,3 +16,9 @@
 - [x] Reorder sections, revise project mockups, services and timeline; add About, six differentiators and FAQ.
 - [x] Revise singular copy, SEO and contact honesty; hide unconfigured WhatsApp.
 - [x] Verify mobile/tablet/desktop, navigation, carousel, accordions, form and reduced-motion; do not publish.
+
+# Home cinematic effects
+- [x] Add layered circuit pulses, particles, energy waves and pointer lighting over the existing background.
+- [x] Add subtle holographic details and floating motion around the unchanged approved character.
+- [x] Sequence Hero text entrances and refine only Hero button interactions.
+- [x] Verify desktop/tablet/mobile, reduced motion, offscreen pausing, overflow and existing links; do not publish.
