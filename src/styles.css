@@ -172,6 +172,10 @@
 @keyframes auraBreathe { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 @keyframes ringDrift { from { transform: translate(-50%,-50%) rotate(-10deg) scale(.98); } to { transform: translate(-50%,-50%) rotate(-6deg) scale(1.02); } }
 @keyframes orbitSpin { from { transform: translate(-50%,-50%) rotate(0); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+@media (min-width: 1024px) {
+  .home-intro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-intro-character img { width: clamp(340px, 24vw, 348px); }
+}
 @media (min-width: 1440px) { .home-intro { padding-block: 84px; } }
 @media (min-width: 768px) and (max-width: 1023px) { .home-intro-title { font-size: 42px; } .home-intro-character img { width: 260px; } .home-character-ring { width: 300px; } }
 @media (max-width: 767px) {
