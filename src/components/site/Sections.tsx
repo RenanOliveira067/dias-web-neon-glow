@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { z } from "zod";
 import {
   Building2, Megaphone, Store, ShoppingBag, RefreshCw, Wrench, Smartphone,
   MessageSquare, Gauge, Palette, Search, LifeBuoy, ArrowRight, ArrowUpRight, MessageCircle, CheckCircle2, AlertCircle, ChevronDown,
-  MonitorSmartphone, Sparkles, PenTool,
+  MonitorSmartphone, Sparkles, PenTool, ChevronLeft, ChevronRight, ExternalLink,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.png.asset.json";
@@ -11,7 +11,6 @@ import { SectionHeading } from "./Layout";
 import { HeroCharacter } from "./HeroCharacter";
 import { HeroAtmosphere } from "./HeroAtmosphere";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { projects } from "@/config/projects";
 import { site, whatsappLink } from "@/config/site";
 
@@ -187,80 +186,96 @@ export function Services() {
 
 export function Projects() {
   const trackRef = useRef<HTMLUListElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(1);
+  const maxStart = Math.max(0, projects.length - visibleCount);
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    const section = sectionRef.current;
+    if (!track || !section) return;
     let frame = 0;
     const update = () => {
       frame = 0;
+      const count = window.matchMedia("(min-width: 1024px)").matches ? 3 : window.matchMedia("(min-width: 640px)").matches ? 2 : 1;
+      setVisibleCount(count);
       const items = Array.from(track.children) as HTMLElement[];
       const left = track.getBoundingClientRect().left;
       let best = 0;
       let bestDist = Infinity;
       items.forEach((item, i) => {
-        const d = Math.abs(item.getBoundingClientRect().left - left);
-        if (d < bestDist) { bestDist = d; best = i; }
+        const distance = Math.abs(item.getBoundingClientRect().left - left);
+        if (distance < bestDist) { bestDist = distance; best = i; }
       });
-      setActive(best);
+      setActive(Math.min(best, Math.max(0, projects.length - count)));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const resize = new ResizeObserver(onScroll);
+    resize.observe(track);
+    const reveal = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        section.dataset["projectsVisible"] = "true";
+        reveal.disconnect();
+      }
+    }, { threshold: 0.12 });
+    reveal.observe(section);
     update();
     track.addEventListener("scroll", onScroll, { passive: true });
-    return () => { track.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
+    return () => {
+      resize.disconnect(); reveal.disconnect();
+      track.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const goTo = (index: number) => {
     const track = trackRef.current;
-    const item = track?.children[index] as HTMLElement | undefined;
+    const item = track?.children[Math.max(0, Math.min(index, maxStart))] as HTMLElement | undefined;
     if (!track || !item) return;
-    track.scrollTo({ left: item.offsetLeft - track.offsetLeft, behavior: "smooth" });
+    const left = track.scrollLeft + item.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   return (
-    <section className="section" id="projetos">
+    <section ref={sectionRef} className="section projects-showcase" id="projetos">
       <div className="container-site">
-        <SectionHeading eyebrow="Portfólio" title="Projetos selecionados" text="Explore projetos conceituais desenvolvidos para diferentes segmentos, combinando design, funcionalidade e experiência digital." />
-        <ul ref={trackRef} className="projects-track" aria-label="Projetos selecionados" data-testid="projects-track">
-          {projects.map((p, i) => (
-            <li key={p.name} className="card-tech projects-card group overflow-hidden p-0" aria-label={`Projeto ${i + 1} de ${projects.length}`}>
-              <div className="relative overflow-hidden">
-                <img src={p.image} alt={`Prévia do site conceitual ${p.name}`} width={1448} height={1086} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                <span className="absolute left-3 top-3 rounded-full border border-border bg-background/80 px-2.5 py-0.5 text-[11px] text-muted-foreground backdrop-blur">Projeto conceitual</span>
-              </div>
-              <div className="projects-card-body p-6">
-                <h3 className="font-display text-lg font-semibold">{p.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
-                {p.demoUrl ? (
-                  <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">Explorar projeto <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
-                ) : (
-                  <Dialog>
-                    <DialogTrigger asChild><Button variant="ghost" className="btn-ghost mt-5 h-auto">Explorar projeto <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Button></DialogTrigger>
-                    <DialogContent className="max-w-3xl w-[calc(100%-32px)] max-h-[90svh] overflow-y-auto rounded-lg">
-                      <DialogTitle>{p.name}</DialogTitle>
-                      <DialogDescription>Projeto demonstrativo — {p.description} A demonstração navegável ainda não está disponível.</DialogDescription>
-                      <img src={p.image} alt={`Apresentação do projeto conceitual ${p.name}`} className="w-full rounded-md" />
-                    </DialogContent>
-                  </Dialog>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <SectionHeading eyebrow="Portfólio" title="Projetos selecionados" text="Explore demonstrações funcionais: de sites profissionais a lojas virtuais, plataformas interativas e aplicações web." />
+        <div className="projects-carousel">
+          <ul ref={trackRef} id="projects-carousel-track" className="projects-track" aria-label="Projetos selecionados" data-testid="projects-track" tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget) return;
+              if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+                event.preventDefault();
+                goTo(event.key === "Home" ? 0 : event.key === "End" ? maxStart : active + (event.key === "ArrowRight" ? 1 : -1));
+              }
+            }}>
+            {projects.map((p, i) => (
+              <li key={p.name} className="card-tech projects-card group" aria-label={p.name} style={{ "--project-delay": `${i * 65}ms` } as CSSProperties}>
+                <div className="projects-cover">
+                  <img src={p.image} alt={`Notebook e smartphone exibindo as interfaces reais de ${p.name}`} width={1200} height={900} loading="lazy" decoding="async" />
+                  <span className="projects-badge">Projeto demonstrativo</span>
+                </div>
+                <div className="projects-card-body">
+                  <span className="projects-category">{p.category}</span>
+                  <h3 className="font-display">{p.name}</h3>
+                  <p>{p.description}</p>
+                  <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="projects-link" aria-label={`Explorar projeto ${p.name} (abre em nova aba)`}>
+                    Explorar projeto <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Button type="button" variant="outline" className="projects-arrow projects-arrow--prev" aria-label="Projetos anteriores" aria-controls="projects-carousel-track" disabled={active === 0} onClick={() => goTo(active - 1)}><ChevronLeft aria-hidden="true" /></Button>
+          <Button type="button" variant="outline" className="projects-arrow projects-arrow--next" aria-label="Próximos projetos" aria-controls="projects-carousel-track" disabled={active === maxStart} onClick={() => goTo(active + 1)}><ChevronRight aria-hidden="true" /></Button>
+        </div>
         <div className="projects-dots" role="group" aria-label="Escolher projeto">
-          {projects.map((p, i) => (
-            <Button
-              key={p.name}
-              type="button"
-              variant="ghost" className="projects-dot h-6 p-0 hover:bg-transparent"
-              data-active={active === i}
-              aria-current={active === i ? "true" : undefined}
-              aria-label={`Ver projeto ${i + 1}: ${p.name}`}
-              onClick={() => goTo(i)}
-            />
+          {projects.slice(0, maxStart + 1).map((p, i) => (
+            <Button key={p.name} type="button" variant="ghost" className="projects-dot" data-active={active === i} aria-current={active === i ? "true" : undefined} aria-label={`Ver projeto ${i + 1}: ${p.name}`} onClick={() => goTo(i)} />
           ))}
         </div>
+        <span className="sr-only" aria-live="polite">{projects[active]?.name}, posição {active + 1} de {maxStart + 1}</span>
       </div>
     </section>
   );

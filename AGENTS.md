@@ -12,7 +12,7 @@
 - Scope the Home split layout and background to `.home-intro`; normal-flow copy and character prevent overlap on small screens.
 - Keep unused registry effects isolated; Home uses an asset-backed background rather than mounting their renderers, avoiding unnecessary WebGL work.
 - Services render a desktop tab list + panel (lg and up) and a mobile single-open accordion from the same `services` array, toggled by CSS; keeps one data source and accessible semantics per layout.
-- Projects render a CSS scroll-snap carousel with dot indicators below md and the 3-column grid from md up, from the same list; no carousel library needed.
+- Projects use one configurable list and native CSS scroll-snap at all sizes (three/two/one-peek cards), with controls derived from visible count; avoids extra carousel dependencies.
 
 - Home sections expose stable hash IDs; shared navigation targets Home hashes while existing standalone pages remain accessible.
 - About and FAQ are reusable sections in the existing sections module; FAQ is single-open with accessible controls.
