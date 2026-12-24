@@ -13,7 +13,7 @@ class ObserverStub {
 
 const expected = [
   ["Black Gold Barber", "https://renanoliveira067.github.io/black-gold-barber/"],
-  ["Brasa Dourada", "https://brasa-dourada.leapingtiger64.chatgpt.site"],
+  ["Brasa Dourada", "https://renanoliveira067.github.io/brasa-dourada/"],
   ["ORVÉLI", "https://orveli-essenciais.leapingtiger64.chatgpt.site/"],
   ["VAYREN", "https://vayren-em-movimento.leapingtiger64.chatgpt.site/"],
   ["Nexo Foco", "https://nexo-foco.leapingtiger64.chatgpt.site/"],

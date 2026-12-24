@@ -17,7 +17,7 @@ export const projects = [
     name: "Black Gold Barber",
     category: "Site profissional com agendamento",
     description:
-      "Site para barbearia com apresentação de serviços, galeria de cortes e experiência interativa de agendamento online.",
+      "Sistema de agendamento online com painel administrativo, gestão de profissionais, clientes, agenda e relatórios financeiros.",
     image: blackGold,
     imageSmall: blackGoldSmall,
     demoUrl: "https://renanoliveira067.github.io/black-gold-barber/",
@@ -26,10 +26,10 @@ export const projects = [
     name: "Brasa Dourada",
     category: "Sistema de pedidos online",
     description:
-      "Sistema digital para hamburgueria com cardápio interativo, seleção de produtos, favoritos e sacola de pedidos.",
+      "Sistema de pedidos online com cardápio interativo, gestão de pedidos, cozinha, entregas e painel administrativo com indicadores financeiros.",
     image: brasa,
     imageSmall: brasaSmall,
-    demoUrl: "https://brasa-dourada.leapingtiger64.chatgpt.site",
+    demoUrl: "https://renanoliveira067.github.io/brasa-dourada/",
   },
   {
     name: "ORVÉLI",
