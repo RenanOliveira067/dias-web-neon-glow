@@ -1,0 +1,1 @@
+import{i as e,l as t,s as n,u as r}from"./index-Cn5GrARr.js";var i=r(),a=()=>(0,i.jsxs)(t,{children:[(0,i.jsx)(n,{headingLevel:`h1`}),(0,i.jsx)(e,{})]});export{a as component};
