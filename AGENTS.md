@@ -16,4 +16,4 @@
 
 - Home sections expose stable hash IDs; shared navigation targets Home hashes while existing standalone pages remain accessible.
 - About and FAQ are reusable sections in the existing sections module; FAQ is single-open with accessible controls.
-- Projects without a demo URL open an honest image-preview dialog; never fabricate destination links or a navigable demo.
+- Every project in `src/config/projects.ts` links to a real published demo; never fabricate destination links. Covers live in `src/assets/projects` as 1200x900 WebP built from real screenshots of each demo.

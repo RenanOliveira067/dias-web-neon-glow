@@ -424,9 +424,9 @@
 .projects-showcase[data-projects-visible="true"] .projects-card { animation: projectEnter .65s ease backwards; animation-delay: var(--project-delay); }
 .projects-cover { aspect-ratio: 4 / 3; position: relative; overflow: hidden; background: var(--secondary); }
 .projects-cover img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .6s ease; }
-.projects-badge { position: absolute; left: 12px; top: 12px; border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; background: color-mix(in oklab, var(--background) 88%, transparent); color: var(--foreground); font-size: 10px; line-height: 1.4; backdrop-filter: blur(8px); }
+.projects-badge { position: absolute; right: 12px; top: 12px; border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; background: color-mix(in oklab, var(--background) 88%, transparent); color: var(--foreground); font-size: 10px; line-height: 1.4; backdrop-filter: blur(8px); }
 .projects-card-body { padding: 22px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
-.projects-category { color: var(--accent-cyan); font-size: 11px; line-height: 1.5; min-height: 33px; letter-spacing: .035em; }
+.projects-category { color: var(--accent-cyan); font-size: 11px; line-height: 1.5; letter-spacing: .035em; }
 .projects-card-body h3 { font-size: 22px; font-weight: 600; line-height: 1.25; margin-top: 5px; }
 .projects-card-body p { font-size: 13px; line-height: 1.7; color: var(--muted-foreground); margin-top: 12px; margin-bottom: 22px; }
 .projects-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: auto; border-top: 1px solid var(--border); padding-top: 16px; min-height: 44px; font-size: 13px; font-weight: 500; color: var(--foreground); transition: color .2s, transform .2s; }
@@ -448,9 +448,7 @@
   .projects-card { flex-basis: 86%; }
   .projects-card-body { padding: 18px; }
   .projects-card-body h3 { font-size: 21px; }
-  .projects-category { min-height: 0; }
-  .projects-arrow { width: 32px; height: 32px; }
-  .projects-arrow--prev { left: -12px; } .projects-arrow--next { right: -10px; }
+  .projects-arrow { display: none; }
 }
 
 /* Premium portfolio finishing */
