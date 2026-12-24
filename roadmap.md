@@ -24,6 +24,6 @@
 - [x] Verify desktop/tablet/mobile, reduced motion, offscreen pausing, overflow and existing links; do not publish.
 
 # Vitrine de projetos
-- [ ] Atualizar os cinco projetos e criar capas exclusivas com interfaces reais.
-- [ ] Reformular apenas Projetos com carrossel em desktop/tablet/mobile e interações acessíveis.
-- [ ] Verificar imagens, links, navegação por toque/teclado e movimento reduzido sem publicar.
+- [x] Atualizar os cinco projetos e criar capas exclusivas com interfaces reais.
+- [x] Reformular apenas Projetos com carrossel em desktop/tablet/mobile e interações acessíveis.
+- [x] Verificar imagens, links, navegação por toque/teclado e movimento reduzido sem publicar.
