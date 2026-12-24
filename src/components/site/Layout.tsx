@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { site } from "@/config/site";
+import { site, whatsappLink } from "@/config/site";
 
 const nav = [
   { hash: "inicio", label: "Início" },
@@ -74,6 +74,7 @@ function Header() {
 }
 
 function Footer() {
+  const wa = whatsappLink();
   return (
     <footer className="border-t border-border bg-card/40">
       <div className="container-site grid gap-10 py-9 md:grid-cols-3">
@@ -91,7 +92,7 @@ function Footer() {
           <h2 className="mb-3 text-sm font-semibold">Contato</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-foreground">{site.email}</a></li>}
-            {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">WhatsApp</a></li>}
+            {wa && <li><a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">WhatsApp</a></li>}
             {site.instagram && <li><a href={site.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Instagram</a></li>}
             <li><Link to="/" hash="contato" className="hover:text-foreground">Formulário de contato</Link></li>
           </ul>
@@ -121,11 +122,13 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+export type HeadingLevel = "h1" | "h2";
+
+export function SectionHeading({ eyebrow, title, text, as: Heading = "h2" }: { eyebrow: string; title: string; text?: string; as?: HeadingLevel | undefined }) {
   return (
     <div className="mx-auto mb-8 max-w-2xl text-center">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-2xl font-semibold tracking-normal md:text-3xl">{title}</h2>
+      <Heading className="mt-3 font-display text-2xl font-semibold tracking-normal md:text-3xl">{title}</Heading>
       {text && <p className="mt-4 text-muted-foreground">{text}</p>}
     </div>
   );

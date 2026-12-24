@@ -16,4 +16,6 @@
 
 - Home sections expose stable hash IDs; shared navigation targets Home hashes while existing standalone pages remain accessible.
 - About and FAQ are reusable sections in the existing sections module; FAQ is single-open with accessible controls.
-- Every project in `src/config/projects.ts` links to a real published demo; never fabricate destination links. Covers live in `src/assets/projects` as 1200x900 WebP built from real screenshots of each demo.
+- Every project in `src/config/projects.ts` links to a real published demo; never fabricate destination links. Covers live in `src/assets/projects` as WebP (1200x900 plus a 720x540 copy) built from real screenshots of each demo.
+- Contacts, public URL and WhatsApp message templates live in `src/config/site.ts`; page metadata comes from `src/lib/seo.ts`. When the domain changes, also update `public/sitemap.xml` and `public/robots.txt` (a test checks this).
+- Fonts are self-hosted from `src/assets/fonts` and Home images are responsive WebP in `src/assets/home`; `public/personagem-3d.png` is kept only as the original source.

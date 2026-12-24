@@ -1,21 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { Contact } from "@/components/site/Sections";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contato")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { title: "Contato — RENAN DIAS" },
-      { name: "description", content: "Solicite um orçamento para o seu site pelo WhatsApp ou formulário." },
-      { property: "og:title", content: "Contato — RENAN DIAS" },
-      { property: "og:description", content: "Solicite um orçamento para o seu site pelo WhatsApp ou formulário." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Contato e orçamento — RENAN DIAS",
+      description:
+        "Conte sobre o seu negócio e solicite um orçamento personalizado para o seu site.",
+      path: "/contato",
+    }),
   component: () => (
     <Layout>
-      <Contact />
+      <Contact headingLevel="h1" />
     </Layout>
   ),
 });

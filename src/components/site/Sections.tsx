@@ -6,19 +6,19 @@ import {
   MonitorSmartphone, Sparkles, PenTool, ChevronLeft, ChevronRight, ExternalLink,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import heroBg from "@/assets/hero-bg.png.asset.json";
-import { SectionHeading } from "./Layout";
+import heroBg from "@/assets/home/hero-bg.webp";
+import { SectionHeading, type HeadingLevel } from "./Layout";
 import { HeroCharacter } from "./HeroCharacter";
 import { HeroAtmosphere } from "./HeroAtmosphere";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/config/projects";
-import { site, whatsappLink } from "@/config/site";
+import { buildQuoteMessage, projectTypes, site, whatsappLink } from "@/config/site";
 
 export function Hero() {
   return (
     <section className="home-intro relative overflow-hidden" id="inicio">
       <div className="home-intro-background" aria-hidden="true">
-        <img src={heroBg.url} alt="" width={1672} height={941} fetchPriority="high" decoding="async" />
+        <img src={heroBg} alt="" width={1672} height={941} fetchPriority="high" decoding="async" />
         <HeroAtmosphere />
       </div>
       <div className="container-site home-intro-grid">
@@ -79,12 +79,12 @@ const services = [
   },
 ];
 
-function ServiceCard({ icon: Icon, title, text, expanded, onToggle }: (typeof services)[number] & { expanded: boolean; onToggle: () => void }) {
+function ServiceCard({ icon: Icon, title, text, expanded, onToggle, itemHeading: ItemHeading }: (typeof services)[number] & { expanded: boolean; onToggle: () => void; itemHeading: "h2" | "h3" }) {
   const id = useId();
 
   return (
     <li className="card-tech service-card min-w-0 cursor-pointer" onClick={onToggle}>
-      <h3>
+      <ItemHeading>
         <Button
           type="button"
           variant="ghost"
@@ -100,7 +100,7 @@ function ServiceCard({ icon: Icon, title, text, expanded, onToggle }: (typeof se
           </span>
           <ChevronDown aria-hidden="true" className={`shrink-0 text-primary transition-transform duration-300 ${expanded ? "rotate-180" : "rotate-0"}`} />
         </Button>
-      </h3>
+      </ItemHeading>
       <div
         id={`${id}-description`}
         role="region"
@@ -117,7 +117,7 @@ function ServiceCard({ icon: Icon, title, text, expanded, onToggle }: (typeof se
   );
 }
 
-function ServicesExplorer() {
+function ServicesExplorer({ itemHeading: ItemHeading }: { itemHeading: "h2" | "h3" }) {
   const [selected, setSelected] = useState(0);
   const id = useId();
   const current = services[selected] ?? services[0];
@@ -154,7 +154,7 @@ function ServicesExplorer() {
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${selected}`} className="card-tech services-explorer-panel">
         <div key={selected} className="services-explorer-content">
           <span className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary"><CurrentIcon className="h-6 w-6" aria-hidden="true" /></span>
-          <h3 className="mt-6 font-display text-2xl font-semibold">{current.title}</h3>
+          <ItemHeading className="mt-6 font-display text-2xl font-semibold">{current.title}</ItemHeading>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">{current.text}</p>
         </div>
       </div>
@@ -162,18 +162,20 @@ function ServicesExplorer() {
   );
 }
 
-export function Services() {
+export function Services({ headingLevel }: { headingLevel?: HeadingLevel }) {
+  const itemHeading = headingLevel === "h1" ? "h2" : "h3";
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="section" id="servicos">
       <div className="container-site">
-        <SectionHeading eyebrow="Serviços" title="Soluções digitais para seu negócio" text="Cada projeto é desenvolvido de acordo com as necessidades e os objetivos do seu negócio, com orçamento personalizado." />
-        <ServicesExplorer />
+        <SectionHeading as={headingLevel} eyebrow="Serviços" title="Soluções digitais para seu negócio" text="Cada projeto é desenvolvido de acordo com as necessidades e os objetivos do seu negócio, com orçamento personalizado." />
+        <ServicesExplorer itemHeading={itemHeading} />
         <ul className="services-accordion grid items-start gap-4" data-testid="services-mobile">
           {services.map((service, index) => (
             <ServiceCard
               key={service.title}
               {...service}
+              itemHeading={itemHeading}
               expanded={open === index}
               onToggle={() => setOpen((current) => (current === index ? null : index))}
             />
@@ -184,7 +186,8 @@ export function Services() {
   );
 }
 
-export function Projects() {
+export function Projects({ headingLevel }: { headingLevel?: HeadingLevel }) {
+  const ItemHeading = headingLevel === "h1" ? "h2" : "h3";
   const trackRef = useRef<HTMLUListElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -240,7 +243,7 @@ export function Projects() {
   return (
     <section ref={sectionRef} className="section projects-showcase" id="projetos">
       <div className="container-site">
-        <SectionHeading eyebrow="Portfólio" title="Projetos selecionados" text="Explore demonstrações funcionais: de sites profissionais a lojas virtuais, plataformas interativas e aplicações web." />
+        <SectionHeading as={headingLevel} eyebrow="Portfólio" title="Projetos selecionados" text="Explore demonstrações funcionais: de sites profissionais a lojas virtuais, plataformas interativas e aplicações web." />
         <div className="projects-carousel">
           <ul ref={trackRef} id="projects-carousel-track" className="projects-track" aria-label="Projetos selecionados" data-testid="projects-track" tabIndex={0}
             onKeyDown={(event) => {
@@ -253,12 +256,12 @@ export function Projects() {
             {projects.map((p, i) => (
               <li key={p.name} className="card-tech projects-card group" aria-label={p.name} style={{ "--project-delay": `${i * 65}ms` } as CSSProperties}>
                 <div className="projects-cover">
-                  <img src={p.image} alt={`Notebook e smartphone exibindo as interfaces reais de ${p.name}`} width={1200} height={900} loading="lazy" decoding="async" />
+                  <img src={p.image} srcSet={`${p.imageSmall} 720w, ${p.image} 1200w`} sizes="(min-width: 1112px) 357px, (min-width: 1024px) 31vw, (min-width: 640px) 47vw, 78vw" alt={`Notebook e smartphone exibindo as interfaces reais de ${p.name}`} width={1200} height={900} loading="lazy" decoding="async" />
                   <span className="projects-badge">Projeto demonstrativo</span>
                 </div>
                 <div className="projects-card-body">
                   <span className="projects-category">{p.category}</span>
-                  <h3 className="font-display">{p.name}</h3>
+                  <ItemHeading className="font-display">{p.name}</ItemHeading>
                   <p>{p.description}</p>
                   <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="projects-link" aria-label={`Explorar projeto ${p.name} (abre em nova aba)`}>
                     Explorar projeto <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -374,7 +377,7 @@ const steps = [
   { title: "Publicação", text: "Realizo os ajustes finais e publico o projeto conforme o combinado." },
 ];
 
-export function Steps() {
+export function Steps({ headingLevel: Heading = "h2" }: { headingLevel?: HeadingLevel }) {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const nodeRefs = useRef<Array<HTMLSpanElement | null>>([]);
@@ -428,7 +431,7 @@ export function Steps() {
       <div className="container-site process-timeline-layout">
         <div className="process-timeline-summary">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Como funciona</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">Da ideia à publicação</h2>
+          <Heading className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">Da ideia à publicação</Heading>
           <div className="process-timeline-current" aria-hidden="true">
             <span className="process-timeline-current-number">0{activeStep + 1}</span>
             <span className="process-timeline-current-label">Etapa {activeStep + 1} de {steps.length}</span>
@@ -475,14 +478,13 @@ export function Steps() {
 const schema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome.").max(100),
   empresa: z.string().trim().max(100).optional(),
-  tipo: z.string().min(1, "Escolha o tipo de site."),
+  tipo: z.string({ required_error: "Escolha o tipo de site." }).min(1, "Escolha o tipo de site."),
   descricao: z.string().trim().min(10, "Descreva o projeto com pelo menos 10 caracteres.").max(1000),
 });
 
-const tipos = ["Site institucional", "Landing page", "Site para barbearia, restaurante ou loja", "Catálogo digital", "Reformulação de site", "Manutenção", "Outro"];
-
-export function Contact() {
+export function Contact({ headingLevel: Heading = "h2" }: { headingLevel?: HeadingLevel }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sentLink, setSentLink] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sent" | "unconfigured">("idle");
   const wa = whatsappLink();
 
@@ -492,13 +494,17 @@ export function Contact() {
     const r = schema.safeParse(data);
     if (!r.success) {
       setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])));
+      setStatus("idle");
+      const first = e.currentTarget.elements.namedItem(String(r.error.issues[0]?.path[0]));
+      if (first instanceof HTMLElement) first.focus();
       return;
     }
     setErrors({});
-    const msg = `Olá! Vim pelo site de RENAN DIAS.\n\nNome: ${r.data.nome}\nEmpresa: ${r.data.empresa || "-"}\nTipo de site: ${r.data.tipo}\n\nProjeto: ${r.data.descricao}`;
+    const msg = buildQuoteMessage(r.data);
     const link = whatsappLink(msg);
     if (link) {
       window.open(link, "_blank", "noopener,noreferrer");
+      setSentLink(link);
       setStatus("sent");
       e.currentTarget.reset();
     } else if (site.email) {
@@ -516,7 +522,7 @@ export function Contact() {
       <div className="container-site relative grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contato</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Vamos construir algo incrível?</h2>
+          <Heading className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Vamos construir algo incrível?</Heading>
           <p className="mt-5 max-w-lg text-muted-foreground">Conte um pouco sobre seu negócio e receba uma proposta personalizada para seu projeto.</p>
           {wa && (
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8"><MessageCircle className="h-4 w-4" /> Solicitar orçamento pelo WhatsApp</a>
@@ -537,21 +543,21 @@ export function Contact() {
           ))}
           <div className="sm:col-span-2">
             <label htmlFor="tipo" className="mb-1.5 block text-sm font-medium">Tipo de site</label>
-            <select id="tipo" name="tipo" defaultValue="" className={field} aria-invalid={!!errors["tipo"]}>
+            <select id="tipo" name="tipo" defaultValue="" className={field} aria-invalid={!!errors["tipo"]} aria-describedby={errors["tipo"] ? "tipo-err" : undefined}>
               <option value="" disabled>Selecione</option>
-              {tipos.map((t) => <option key={t}>{t}</option>)}
+              {projectTypes.map((t) => <option key={t.label}>{t.label}</option>)}
             </select>
-            {errors["tipo"] && <p className="mt-1 text-xs text-destructive">{errors["tipo"]}</p>}
+            {errors["tipo"] && <p id="tipo-err" className="mt-1 text-xs text-destructive">{errors["tipo"]}</p>}
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="descricao" className="mb-1.5 block text-sm font-medium">Descrição do projeto</label>
-            <textarea id="descricao" name="descricao" rows={4} maxLength={1000} placeholder="Conte o que você precisa" className={field} aria-invalid={!!errors["descricao"]} />
-            {errors["descricao"] && <p className="mt-1 text-xs text-destructive">{errors["descricao"]}</p>}
+            <textarea id="descricao" name="descricao" rows={4} maxLength={1000} placeholder="Conte o que você precisa" className={field} aria-invalid={!!errors["descricao"]} aria-describedby={errors["descricao"] ? "descricao-err" : undefined} />
+            {errors["descricao"] && <p id="descricao-err" className="mt-1 text-xs text-destructive">{errors["descricao"]}</p>}
           </div>
           <Button type="submit" className="btn-primary h-auto w-full sm:col-span-2">Enviar solicitação</Button>
           <div aria-live="polite" className="sm:col-span-2">
             {status === "sent" && (
-              <p className="flex gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /> Sua mensagem foi preparada. Conclua o envio na janela que abriu{wa ? " do WhatsApp" : " do seu e-mail"}.</p>
+              <p className="flex gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /> <span>Sua mensagem foi preparada. Conclua o envio na janela que abriu{wa ? " do WhatsApp" : " do seu e-mail"}.{sentLink && <> Se ela não abriu, <a className="text-primary underline underline-offset-4" href={sentLink} target="_blank" rel="noopener noreferrer">toque aqui para abrir o WhatsApp</a>.</>}</span></p>
             )}
             {status === "unconfigured" && (
               <p className="flex gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm"><AlertCircle className="h-5 w-5 shrink-0 text-destructive" /> O envio ainda não está disponível no momento. Sua mensagem não foi enviada.</p>

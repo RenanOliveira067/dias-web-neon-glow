@@ -27,3 +27,10 @@
 - [x] Atualizar os cinco projetos e criar capas exclusivas com interfaces reais.
 - [x] Reformular apenas Projetos com carrossel em desktop/tablet/mobile e interações acessíveis.
 - [x] Verificar imagens, links, navegação por toque/teclado e movimento reduzido sem publicar.
+
+# Pronto para clientes
+- [x] Mensagem de WhatsApp personalizada por tipo de projeto, com erros do formulário em português.
+- [x] Páginas de erro em português, imagem de compartilhamento, canônicos, sitemap e dados estruturados.
+- [x] Imagens em WebP responsivo e fontes hospedadas no próprio site, sem mudar o visual.
+- [ ] Preencher WhatsApp, e-mail e Instagram em `src/config/site.ts`.
+- [ ] Publicar.

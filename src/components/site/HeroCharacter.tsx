@@ -1,4 +1,7 @@
 import { useEffect, useRef } from "react";
+import character480 from "@/assets/home/personagem-3d-480.webp";
+import character720 from "@/assets/home/personagem-3d-720.webp";
+import character1044 from "@/assets/home/personagem-3d-1044.webp";
 
 /**
  * Personagem 3D da Home: acompanha o mouse com rotações suaves (parallax).
@@ -98,12 +101,15 @@ export function HeroCharacter() {
       <div className="home-character-float">
         <img
           ref={imgRef}
-          src="/personagem-3d.png"
+          src={character720}
+          srcSet={`${character480} 480w, ${character720} 720w, ${character1044} 1044w`}
+          sizes="(max-width: 767px) 205px, (max-width: 1023px) 260px, 348px"
           alt=""
           width={1254}
           height={1254}
           draggable={false}
           loading="eager"
+          fetchPriority="high"
           decoding="async"
         />
       </div>

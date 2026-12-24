@@ -1,21 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { Steps, Contact } from "@/components/site/Sections";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/como-funciona")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { title: "Como funciona — RENAN DIAS" },
-      { name: "description", content: "Veja as etapas para criar seu site: conversa, orçamento, desenvolvimento e publicação." },
-      { property: "og:title", content: "Como funciona — RENAN DIAS" },
-      { property: "og:description", content: "Veja as etapas para criar seu site: conversa, orçamento, desenvolvimento e publicação." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Como funciona a criação do site — RENAN DIAS",
+      description:
+        "Veja as quatro etapas para criar seu site: descoberta, planejamento, desenvolvimento e publicação.",
+      path: "/como-funciona",
+    }),
   component: () => (
     <Layout>
-      <Steps />
+      <Steps headingLevel="h1" />
       <Contact />
     </Layout>
   ),

@@ -1,11 +1,16 @@
 import blackGold from "@/assets/projects/black-gold-barber.webp";
+import blackGoldSmall from "@/assets/projects/black-gold-barber-720.webp";
 import brasa from "@/assets/projects/brasa-dourada.webp";
+import brasaSmall from "@/assets/projects/brasa-dourada-720.webp";
 import nexo from "@/assets/projects/nexo-foco.webp";
+import nexoSmall from "@/assets/projects/nexo-foco-720.webp";
 import orveli from "@/assets/projects/orveli.webp";
+import orveliSmall from "@/assets/projects/orveli-720.webp";
 import vayren from "@/assets/projects/vayren.webp";
+import vayrenSmall from "@/assets/projects/vayren-720.webp";
 
 // Demonstrations, not commissioned client work. Keep the curated order.
-// To add a project: save a 1200x900 WebP cover in src/assets/projects and append an entry here;
+// To add a project: save the cover as WebP (1200x900 and a 720x540 copy) in src/assets/projects and append an entry here;
 // the carousel, arrows and dots adapt automatically.
 export const projects = [
   {
@@ -14,6 +19,7 @@ export const projects = [
     description:
       "Site para barbearia com apresentação de serviços, galeria de cortes e experiência interativa de agendamento online.",
     image: blackGold,
+    imageSmall: blackGoldSmall,
     demoUrl: "https://renanoliveira067.github.io/black-gold-barber/",
   },
   {
@@ -22,6 +28,7 @@ export const projects = [
     description:
       "Sistema digital para hamburgueria com cardápio interativo, seleção de produtos, favoritos e sacola de pedidos.",
     image: brasa,
+    imageSmall: brasaSmall,
     demoUrl: "https://brasa-dourada.leapingtiger64.chatgpt.site",
   },
   {
@@ -30,6 +37,7 @@ export const projects = [
     description:
       "Loja virtual com identidade visual sofisticada, catálogo de produtos, categorias, favoritos e experiência de compra responsiva.",
     image: orveli,
+    imageSmall: orveliSmall,
     demoUrl: "https://orveli-essenciais.leapingtiger64.chatgpt.site/",
   },
   {
@@ -38,6 +46,7 @@ export const projects = [
     description:
       "Experiência automotiva digital com catálogo de veículos, personalização de cores, garagem virtual, planejamento de test-drive e simulação de financiamento.",
     image: vayren,
+    imageSmall: vayrenSmall,
     demoUrl: "https://vayren-em-movimento.leapingtiger64.chatgpt.site/",
   },
   {
@@ -46,6 +55,7 @@ export const projects = [
     description:
       "Aplicação web para gerenciamento de tarefas, planejamento e organização inteligente de prioridades pessoais e profissionais.",
     image: nexo,
+    imageSmall: nexoSmall,
     demoUrl: "https://nexo-foco.leapingtiger64.chatgpt.site/",
   },
 ];
