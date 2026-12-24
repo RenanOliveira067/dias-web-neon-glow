@@ -15,7 +15,7 @@ import vayrenSmall from "@/assets/projects/vayren-720.webp";
 export const projects = [
   {
     name: "Black Gold Barber",
-    category: "Site profissional com agendamento",
+    category: "Sistema de agendamento online",
     description:
       "Sistema de agendamento online com painel administrativo, gestão de profissionais, clientes, agenda e relatórios financeiros.",
     image: blackGold,
