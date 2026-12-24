@@ -32,5 +32,6 @@
 - [x] Mensagem de WhatsApp personalizada por tipo de projeto, com erros do formulário em português.
 - [x] Páginas de erro em português, imagem de compartilhamento, canônicos, sitemap e dados estruturados.
 - [x] Imagens em WebP responsivo e fontes hospedadas no próprio site, sem mudar o visual.
-- [ ] Preencher WhatsApp, e-mail e Instagram em `src/config/site.ts`.
+- [x] WhatsApp profissional configurado no formulário, no botão de contato e no rodapé.
+- [ ] E-mail e Instagram em `src/config/site.ts` (opcional, sem data).
 - [ ] Publicar.

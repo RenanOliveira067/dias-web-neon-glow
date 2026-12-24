@@ -6,6 +6,7 @@ const original = site.whatsapp;
 afterEach(() => { cleanup(); site.whatsapp = original; });
 describe("Contact honesty", () => {
   it("does not send or clear valid input when there is no configured destination", () => {
+    site.whatsapp = "";
     render(<Contact />);
     fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Renan" } });
     fireEvent.change(screen.getByLabelText("Tipo de site"), { target: { value: "Site institucional" } });

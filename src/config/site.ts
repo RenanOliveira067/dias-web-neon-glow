@@ -9,7 +9,7 @@ export const site = {
   // e também em public/sitemap.xml e public/robots.txt.
   url: "https://dias-web-neon-glow.lovable.app",
   // WhatsApp com DDI + DDD, só números. Ex.: "5565999999999"
-  whatsapp: "",
+  whatsapp: "5567998480402",
   // E-mail profissional. Ex.: "contato@diaswebstudio.com.br"
   email: "",
   // Link completo do Instagram. Ex.: "https://instagram.com/diaswebstudio"
@@ -32,7 +32,7 @@ export const projectTypes = [
   },
   {
     label: "Site para barbearia, restaurante ou loja",
-    pedido: "um site para o meu negócio local",
+    pedido: "a criação do site do meu negócio local",
     pergunta: "Quais recursos você recomenda: agendamento, cardápio ou vitrine de produtos?",
   },
   {
@@ -57,7 +57,12 @@ export const projectTypes = [
   },
 ];
 
-export type QuoteRequest = { nome: string; empresa?: string | undefined; tipo: string; descricao: string };
+export type QuoteRequest = {
+  nome: string;
+  empresa?: string | undefined;
+  tipo: string;
+  descricao: string;
+};
 
 export function buildQuoteMessage({ nome, empresa, tipo, descricao }: QuoteRequest) {
   const type = projectTypes.find((item) => item.label === tipo);

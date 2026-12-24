@@ -11,6 +11,13 @@ afterEach(() => {
 });
 
 describe("WhatsApp quote message", () => {
+  it("uses the professional number everywhere", () => {
+    expect(site.whatsapp).toBe("5567998480402");
+    render(<Contact />);
+    const link = screen.getByRole("link", { name: /Solicitar orçamento pelo WhatsApp/ });
+    expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5567998480402\?text=/);
+  });
+
   it("adapts the request to each project type", () => {
     const messages = projectTypes.map((type) =>
       buildQuoteMessage({
