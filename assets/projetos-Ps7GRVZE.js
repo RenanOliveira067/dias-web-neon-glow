@@ -1,0 +1,1 @@
+import{l as e,o as t,u as n}from"./index-B3tg9rL8.js";var r=n(),i=()=>(0,r.jsx)(e,{children:(0,r.jsx)(t,{headingLevel:`h1`})});export{i as component};
