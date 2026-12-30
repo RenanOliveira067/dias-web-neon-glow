@@ -35,7 +35,7 @@ export const projects = [
     name: "ORVÉLI",
     category: "E-commerce de moda",
     description:
-      "Loja virtual com identidade visual sofisticada, catálogo de produtos, categorias, favoritos e experiência de compra responsiva.",
+      "Loja de moda com favoritos, compra simulada e painel para acompanhar vendas, gerenciar pedidos, estoque, cupons e campanhas.",
     image: orveli,
     imageSmall: orveliSmall,
     demoUrl: "https://orveli-essenciais.leapingtiger64.chatgpt.site/",
